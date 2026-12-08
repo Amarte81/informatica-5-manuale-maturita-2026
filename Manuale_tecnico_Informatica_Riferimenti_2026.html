@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manuale Tecnico – Seconda Prova Esame di Stato (Riferimenti 2026)</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a1a;
+      --accent: #0f4c81;
+      --muted: #f4f6f9;
+      --border: #cfd8e3;
+      --code-bg: #f6f8fa;
+    }
+    * {
+      box-sizing: border-box;
+      hyphens: none;
+      -webkit-hyphens: none;
+      -ms-hyphens: none;
+    }
+    body {
+      font-family: Verdana, Arial, Calibri, Tahoma, "Open Sans", sans-serif;
+      font-size: 16pt;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+      text-align: left;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 28px;
+    }
+    h1 {
+      font-size: 24pt;
+      line-height: 1.3;
+      color: var(--accent);
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 10px;
+      margin-top: 0;
+    }
+    h2 {
+      font-size: 20pt;
+      line-height: 1.35;
+      color: var(--accent);
+      margin-top: 36px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+    }
+    h3 {
+      font-size: 17pt;
+      line-height: 1.4;
+      color: #163a5f;
+      margin-top: 28px;
+    }
+    h4 {
+      font-size: 16pt;
+      line-height: 1.4;
+      color: #222222;
+      margin-top: 22px;
+      margin-bottom: 8px;
+    }
+    p, li {
+      text-align: left;
+      margin-top: 0;
+      margin-bottom: 14px;
+    }
+    ul {
+      padding-left: 28px;
+      margin-top: 8px;
+      margin-bottom: 16px;
+    }
+    li.sub-item {
+      margin-left: 24px;
+      list-style-type: circle;
+    }
+    strong {
+      font-weight: 700;
+      color: #000000;
+    }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 14pt;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid #e1e6ec;
+    }
+    pre {
+      background: var(--code-bg);
+      border-left: 5px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 18px;
+      overflow-x: auto;
+      margin: 16px 0 22px 0;
+      border-radius: 4px;
+    }
+    pre code {
+      font-size: 13.5pt;
+      line-height: 1.55;
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0 24px 0;
+      text-align: left;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      background: var(--muted);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    hr {
+      border: none;
+      border-top: 2px solid var(--border);
+      margin: 28px 0;
+    }
+    @media print {
+      body {
+        font-size: 14pt;
+        line-height: 1.55;
+        max-width: none;
+        padding: 0;
+      }
+      pre, table {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+<h1>Manuale Tecnico – Seconda Prova Esame di Stato (Riferimenti 2026)</h1>
+<p><strong>Autori:</strong> Gemini e prof. Marco Rosario Cristaldi (Aggiornamento 2026)<br>
+<strong>Argomenti:</strong> Modello Entità-Relazione, Normalizzazione, SQL (MySQL 8+), HTML5, CSS3, PHP 8+, MySQLi, PDO, Sessioni, Sicurezza, JSON, XML</p>
+<p>Usa questa guida sintetica per la seconda prova scritta di <strong>Informatica</strong>.<br>
+Trovi qui le regole, la sintassi e gli esempi pratici per progettare <strong>database</strong> e sviluppare applicazioni <strong>Web</strong>.</p>
+<hr>
+<h2>1. Progettazione di Database: Modello Entità-Relazione e Normalizzazione</h2>
+<h3>1.1 Cardinalità e Tipi di Associazione</h3>
+<p>La <strong>cardinalità</strong> si scrive come coppia <code>(minima, massima)</code> e indica quante volte una <strong>riga</strong> partecipa a una <strong>associazione</strong>.<br>
+La <strong>cardinalità minima</strong> vale <code>0</code> (partecipazione facoltativa oppure parziale) oppure <code>1</code> (partecipazione obbligatoria oppure totale).<br>
+La <strong>cardinalità massima</strong> vale <code>1</code> oppure <code>N</code> (molti) e determina il tipo di associazione: <strong>1 a 1 (<code>1:1</code>)</strong>, <strong>1 a molti (<code>1:N</code>)</strong> oppure <strong>molti a molti (<code>N:M</code>)</strong>.<br>
+Leggi questa tabella per tradurre ogni <strong>cardinalità</strong> nel <strong>modello logico relazionale</strong>.</p>
+<table><thead><tr><th>Cardinalità</th><th>Significato</th><th>Traduzione nel modello logico relazionale</th></tr></thead><tbody>
+<tr><td><code>(0,1)</code></td><td>Partecipazione facoltativa, al massimo 1 volta</td><td>Aggiungi una <strong>chiave esterna</strong> che accetta il valore <code>NULL</code>, oppure crea una nuova <strong>tabella</strong></td></tr>
+<tr><td><code>(1,1)</code></td><td>Partecipazione obbligatoria, esattamente 1 volta</td><td>Aggiungi una <strong>chiave esterna</strong> con vincolo <code>NOT NULL</code></td></tr>
+<tr><td><code>(0,N)</code> oppure <code>(1,N)</code></td><td>Partecipazione facoltativa oppure obbligatoria, molte volte</td><td>Nell&#x27;associazione <strong>1 a molti</strong>, sposta la <strong>chiave primaria</strong> del lato <code>N</code> nella <strong>tabella</strong> del lato <code>1</code> come <strong>chiave esterna</strong>. Nell&#x27;associazione <strong>molti a molti</strong>, crea una nuova <strong>tabella</strong></td></tr>
+</tbody></table>
+<h3>1.2 Ristrutturazione del Diagramma Entità-Relazione (E-R)</h3>
+<p>Prima di creare le <strong>tabelle</strong>, semplifica il <strong>diagramma Entità-Relazione (E-R)</strong>.<br>
+Segui questi 5 passaggi nell&#x27;ordine indicato.</p>
+<h4>a. Analisi della ridondanza</h4>
+<p>La <strong>ridondanza</strong> esiste in 2 casi principali:</p>
+<ul>
+<li>Il diagramma contiene cicli di <strong>associazioni</strong>.</li>
+<li>Una <strong>tabella</strong> contiene <strong>colonne</strong> calcolabili da altre <strong>colonne</strong> (per esempio <code>OraInizio</code>, <code>OraFine</code> e <code>Durata</code>).</li>
+</ul>
+<p>Elimina le <strong>colonne</strong> calcolabili per evitare dati incoerenti.<br>
+Elimina una <strong>associazione</strong> del ciclo solo quando ottieni lo stesso significato.<br>
+Mantieni una <strong>ridondanza</strong> solo quando velocizza <strong>interrogazioni</strong> molto frequenti, e scrivi sempre la motivazione.</p>
+<h4>b. Divisione e unione di entità</h4>
+<ul>
+<li><strong>Divisione (partizionamento):</strong> dividi una <strong>entità</strong> in 2 <strong>entità</strong> collegate <strong>1 a 1</strong> quando usi spesso solo alcune <strong>colonne</strong>.</li>
+<li><strong>Unione (accorpamento):</strong> unisci 2 <strong>entità</strong> collegate <strong>1 a 1</strong> per evitare operazioni di <code>JOIN</code>.</li>
+</ul>
+<p>Se una delle 2 <strong>entità</strong> ha partecipazione facoltativa <code>(0,1)</code>, le sue <strong>colonne</strong> accettano il valore <code>NULL</code>.</p>
+<h4>c. Eliminazione delle colonne composte</h4>
+<p>Una <strong>colonna composta</strong> contiene più dati insieme (per esempio <code>Indirizzo</code> formato da <code>Via</code>, <code>Numero</code> e <code>Città</code>).<br>
+Hai 2 modi per eliminarla:</p>
+<ul>
+<li>Sostituiscila con 1 sola <strong>colonna</strong> di testo e controlla il formato nel codice.</li>
+<li>Sostituiscila con più <strong>colonne</strong> separate, 1 per ogni parte, mantenendo gli stessi vincoli.</li>
+</ul>
+<h4>d. Eliminazione delle colonne multivalore</h4>
+<p>Una <strong>colonna multivalore</strong> può contenere più valori per la stessa <strong>riga</strong> (per esempio più numeri di telefono).<br>
+Crea una nuova <strong>entità</strong> con lo stesso nome della <strong>colonna multivalore</strong>.<br>
+Usa quella <strong>colonna</strong> come <strong>chiave primaria</strong> della nuova <strong>entità</strong>.<br>
+Collega la nuova <strong>entità</strong> alla <strong>entità</strong> di origine con una <strong>associazione 1 a molti</strong> (oppure <strong>molti a molti</strong> se il valore è condiviso).</p>
+<h4>e. Eliminazione delle gerarchie di generalizzazione (ISA)</h4>
+<p>Una <strong>gerarchia di generalizzazione (ISA)</strong> lega una <strong>entità padre</strong> alle sue <strong>entità figlie</strong>.<br>
+Scegli 1 di queste 3 strategie:</p>
+<ul>
+<li><strong>Mantieni solo il padre:</strong> sposta tutte le <strong>colonne</strong> dei figli nel padre come facoltative (<code>NULL</code>). Aggiungi una <strong>colonna</strong> <code>Tipo</code> per distinguere i figli. Sposta le <strong>associazioni</strong> dei figli sul padre come facoltative.</li>
+<li><strong>Mantieni solo i figli (solo se la gerarchia è totale):</strong> copia le <strong>colonne</strong> e le <strong>associazioni</strong> del padre in ogni figlio. Se la gerarchia è esclusiva, imponi che 2 figli abbiano sempre <strong>chiavi primarie</strong> diverse.</li>
+<li><strong>Sostituisci con associazioni:</strong> lascia padre e figli separati. Collega il padre <code>(0,1)</code> a ogni figlio <code>(1,1)</code> con una <strong>associazione 1 a 1</strong>. Usa la <strong>chiave primaria</strong> del padre come <strong>chiave primaria</strong> ed esterna di ogni figlio.</li>
+</ul>
+<h3>1.3 Traduzione nel Modello Logico Relazionale</h3>
+<h4>Entità</h4>
+<p>Trasforma ogni <strong>entità</strong> in una <strong>tabella</strong> con le stesse <strong>colonne</strong>.<br>
+Trasforma l&#x27;identificatore interno nella <strong>chiave primaria (PK)</strong>.<br>
+Se l&#x27;identificatore è esterno oppure misto, inserisci nella <strong>chiave primaria</strong> anche la <strong>chiave primaria</strong> della <strong>tabella</strong> collegata, come <strong>chiave esterna (FK)</strong>.</p>
+<h4>Associazioni binarie</h4>
+<ul>
+<li><strong>Associazione 1 a 1:</strong></li>
+<li class="sub-item">Con <code>(1,1)</code> e <code>(0,1)</code>, metti la <strong>chiave primaria</strong> del lato <code>(0,1)</code> come <strong>chiave esterna</strong> nel lato <code>(1,1)</code>.</li>
+<li class="sub-item">Con <code>(1,1)</code> e <code>(1,1)</code>, scegli tu quale <strong>chiave primaria</strong> spostare come <strong>chiave esterna</strong> nell&#x27;altra <strong>tabella</strong>.</li>
+<li class="sub-item">Con <code>(0,1)</code> e <code>(0,1)</code>, usa una <strong>chiave esterna</strong> che accetta <code>NULL</code>, oppure crea una nuova <strong>tabella</strong> con entrambe le <strong>chiavi esterne</strong> e scegli 1 delle 2 come <strong>chiave primaria</strong>.</li>
+<li class="sub-item">Inserisci le <strong>colonne</strong> dell&#x27;associazione nella <strong>tabella</strong> che riceve la <strong>chiave esterna</strong>.</li>
+<li><strong>Associazione 1 a molti (<code>1:N</code>):</strong></li>
+<li class="sub-item">Sposta la <strong>chiave primaria</strong> della <strong>tabella</strong> lato <code>N</code> nella <strong>tabella</strong> lato <code>1</code> come <strong>chiave esterna</strong>.</li>
+<li class="sub-item">Inserisci le eventuali <strong>colonne</strong> dell&#x27;associazione nella <strong>tabella</strong> lato <code>1</code>.</li>
+<li class="sub-item">Se il lato <code>1</code> è facoltativo <code>(0,1)</code>, la <strong>chiave esterna</strong> accetta <code>NULL</code>.</li>
+<li><strong>Associazione molti a molti (<code>N:M</code>):</strong></li>
+<li class="sub-item">Crea una nuova <strong>tabella</strong> con il nome dell&#x27;associazione.</li>
+<li class="sub-item">Inserisci le <strong>chiavi primarie</strong> di entrambe le <strong>tabelle</strong> come <strong>chiavi esterne</strong>, più le eventuali <strong>colonne</strong> dell&#x27;associazione.</li>
+<li class="sub-item">Usa l&#x27;insieme delle <strong>chiavi esterne</strong> come <strong>chiave primaria</strong> composta.</li>
+<li class="sub-item">Se devi registrare lo stesso collegamento più volte nel tempo, usa una <strong>chiave primaria</strong> numerica <code>AUTO_INCREMENT</code>.</li>
+<li><strong>Associazioni ternarie, doppie associazioni e reverse engineering:</strong></li>
+<li class="sub-item">Una <strong>associazione ternaria</strong> (tra 3 entità) diventa sempre una nuova <strong>tabella</strong> con le 3 <strong>chiavi esterne</strong> e le eventuali <strong>colonne</strong> proprie.</li>
+<li class="sub-item">Se 2 <strong>tabelle</strong> hanno 2 associazioni diverse (per esempio <code>Squadra</code> di casa e <code>Squadra</code> ospite in <code>Partita</code>), inserisci 2 <strong>chiavi esterne</strong> distinte verso la stessa <strong>tabella</strong> padre.</li>
+<li class="sub-item">Nel <strong>reverse engineering</strong> (da modello logico a diagramma E-R), una <strong>tabella</strong> con <strong>chiave primaria</strong> composta da 2 <strong>chiavi esterne</strong> rappresenta una associazione <strong>molti a molti (<code>N:M</code>)</strong>.</li>
+</ul>
+<h3>1.4 Vincoli di Integrità e Normalizzazione</h3>
+<h4>Tipi di vincoli</h4>
+<ul>
+<li><strong>Vincoli intrarelazionali (interni a 1 tabella):</strong> includono i <strong>vincoli di dominio</strong> (tipo di dato, <code>NOT NULL</code>, <code>CHECK</code>, <code>ENUM</code>), i <strong>vincoli di tupla</strong> (<code>CHECK</code> tra più <strong>colonne</strong> della stessa <strong>riga</strong>) e i <strong>vincoli di integrità di entità / chiave</strong> (<code>PRIMARY KEY</code>, <code>UNIQUE</code>).</li>
+<li><strong>Vincoli interrelazionali (tra 2 tabelle):</strong> garantiscono l&#x27;<strong>integrità referenziale</strong> con la <strong>chiave esterna</strong> (<code>FOREIGN KEY ... REFERENCES ...</code>).</li>
+</ul>
+<h4>Le 3 Forme Normali</h4>
+<p>Usa la <strong>normalizzazione</strong> per eliminare duplicati e le 3 <strong>anomalie</strong> (di <strong>inserimento</strong>, di <strong>aggiornamento</strong> e di <strong>cancellazione</strong>).<br>
+Una <strong>dipendenza funzionale</strong> <code>X -&gt; Y</code> indica che il valore di <code>X</code> determina in modo univoco il valore di <code>Y</code>.<br>
+Se una <strong>tabella</strong> manca di una <strong>chiave candidata</strong> naturale univoca, introduci una <strong>chiave primaria surrogata</strong> (per esempio <code>id INT AUTO_INCREMENT</code>).</p>
+<ul>
+<li><strong>Prima Forma Normale (1FN):</strong> ogni <strong>colonna</strong> contiene 1 solo valore atomico e la <strong>tabella</strong> possiede una <strong>chiave primaria</strong>.</li>
+<li><strong>Seconda Forma Normale (2FN):</strong> la <strong>tabella</strong> rispetta la <strong>1FN</strong> e elimina ogni <strong>dipendenza parziale</strong> da una parte della <strong>chiave primaria</strong> composta (<code>A, B -&gt; C</code> con <code>A -&gt; C</code> viola la 2FN: estrai una nuova <strong>tabella</strong> con <code>A</code> come <strong>chiave primaria</strong> e <code>C</code>).</li>
+<li><strong>Terza Forma Normale (3FN):</strong> la <strong>tabella</strong> rispetta la <strong>2FN</strong> e elimina ogni <strong>dipendenza transitiva</strong> tra <strong>colonne</strong> normali (<code>PK -&gt; X -&gt; Y</code> viola la 3FN: estrai una nuova <strong>tabella</strong> con <code>X</code> come <strong>chiave primaria</strong> e <code>Y</code>, lasciando <code>X</code> come <strong>chiave esterna</strong>).</li>
+</ul>
+<h3>1.5 Architettura del Database e File Multimediali</h3>
+<p>Un <strong>Sistema di Gestione di Database (DBMS)</strong> segue l&#x27;<strong>architettura a 3 livelli (ANSI/SPARC)</strong>:</p>
+<ul>
+<li><strong>Livello esterno:</strong> mostra le viste personalizzate per ogni utente.</li>
+<li><strong>Livello logico globale:</strong> descrive tutte le <strong>tabelle</strong> e le <strong>colonne</strong> del <strong>database</strong>.</li>
+<li><strong>Livello fisico:</strong> gestisce i file su disco e gli <strong>indici</strong>.</li>
+</ul>
+<p>Per le immagini e i file sul <strong>Web</strong>, salva il file sul disco del server (oppure su archiviazione cloud) e scrivi nel <strong>database</strong> solo il percorso testuale (<code>VARCHAR</code>).<br>
+Questa scelta riduce la dimensione del <strong>database</strong>, velocizza i backup e sfrutta la cache del browser meglio del tipo binario <code>BLOB</code>.</p>
+<hr>
+<h2>2. Structured Query Language (SQL) per MySQL 8+</h2>
+<p>Il linguaggio <strong>SQL</strong> si divide in 4 gruppi di comandi:</p>
+<ul>
+<li><strong>Data Definition Language (DDL):</strong> definisce e modifica la struttura (<code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>).</li>
+<li><strong>Data Manipulation Language (DML):</strong> inserisce, modifica, cancella e legge i dati (<code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, e <strong>Data Query Language (DQL)</strong> <code>SELECT</code>). Usi il <strong>DML</strong> in modo <strong>autonomo</strong> da console SQL, oppure in modo <strong>ospitato</strong> dentro un linguaggio come <strong>PHP</strong>.</li>
+<li><strong>Data Control Language (DCL):</strong> gestisce utenti, ruoli e permessi (<code>CREATE USER</code>, <code>CREATE ROLE</code>, <code>GRANT</code>, <code>REVOKE</code>).</li>
+<li><strong>Transaction Control Language (TCL):</strong> gestisce le <strong>transazioni</strong> (<code>START TRANSACTION</code>, <code>COMMIT</code>, <code>ROLLBACK</code>).</li>
+</ul>
+<h4>Convenzioni di lettura per la sintassi SQL</h4>
+<ul>
+<li>Scrivi le parole chiave SQL in <strong>MAIUSCOLO</strong>.</li>
+<li>Sostituisci ogni <code>&lt;segnaposto&gt;</code> con un nome oppure un valore reale.</li>
+<li>Le parti tra <code>[parentesi quadre]</code> sono <strong>facoltative</strong>.</li>
+<li>Le opzioni tra <code>{parentesi graffe}</code> separate da <code>|</code> indicano una scelta <strong>obbligatoria</strong>; tra <code>[parentesi quadre]</code> indicano una scelta <strong>facoltativa</strong>.</li>
+</ul>
+<h4>Database di esempio (<code>Negozio</code>)</h4>
+<p>Tutti gli esempi di questa sezione usano le stesse 5 <strong>tabelle</strong> autodescrittive:</p>
+<ul>
+<li><code>Categorie(id_categoria, nome_categoria)</code></li>
+<li><code>Prodotti(id_prodotto, codice_sku, nome_prodotto, prezzo_unitario, giacenza, stato, data_inserimento, id_categoria)</code></li>
+<li><code>Clienti(id_cliente, nome, cognome, email, citta)</code></li>
+<li><code>Ordini(id_ordine, data_ordine, stato_ordine, totale_ordine, id_cliente)</code></li>
+<li><code>DettagliOrdine(id_ordine, id_prodotto, quantita, prezzo_vendita)</code></li>
+</ul>
+<h3>2.1 Tipi di Dato</h3>
+<h4>Numeri interi ed esatti</h4>
+<ul>
+<li><code>TINYINT [UNSIGNED]</code>: intero a 8 bit (da <code>-128</code> a <code>127</code>; con <code>UNSIGNED</code> da <code>0</code> a <code>255</code>).</li>
+<li><code>SMALLINT [UNSIGNED]</code>: intero a 16 bit (da <code>-32.768</code> a <code>32.767</code>; con <code>UNSIGNED</code> da <code>0</code> a <code>65.535</code>).</li>
+<li><code>MEDIUMINT [UNSIGNED]</code>: intero a 24 bit (da <code>-8.388.608</code> a <code>8.388.607</code>; con <code>UNSIGNED</code> da <code>0</code> a <code>16.777.215</code>).</li>
+<li><code>INT [UNSIGNED]</code> oppure <code>INTEGER [UNSIGNED]</code>: intero a 32 bit (da <code>-2.147.483.648</code> a <code>2.147.483.647</code>; con <code>UNSIGNED</code> da <code>0</code> a <code>4.294.967.295</code>).</li>
+<li><code>BIGINT [UNSIGNED]</code>: intero a 64 bit.</li>
+<li><code>DECIMAL[(&lt;cifre_totali&gt;[, &lt;cifre_decimali&gt;])]</code> oppure <code>NUMERIC</code>: numero esatto con virgola fissa. Usalo sempre per i prezzi (per esempio <code>DECIMAL(8,2)</code>).</li>
+</ul>
+<h4>Numeri decimali approssimati</h4>
+<ul>
+<li><code>FLOAT</code>: numero in virgola mobile a 32 bit.</li>
+<li><code>DOUBLE</code> oppure <code>REAL</code>: numero in virgola mobile a 64 bit.</li>
+</ul>
+<h4>Testi e file binari</h4>
+<ul>
+<li><code>CHAR(&lt;lunghezza_fissa&gt;)</code>: testo di lunghezza fissa da <code>0</code> a <code>255</code> caratteri.</li>
+<li><code>VARCHAR(&lt;lunghezza_massima&gt;)</code>: testo di lunghezza variabile fino a <code>65.535</code> caratteri.</li>
+<li><code>TEXT</code>, <code>MEDIUMTEXT</code>, <code>LONGTEXT</code>: testi lunghi.</li>
+<li><code>BLOB</code>, <code>MEDIUMBLOB</code>, <code>LONGBLOB</code>: dati binari.</li>
+</ul>
+<p>Racchiudi i testi tra apici singoli (per esempio <code>&#x27;Milano&#x27;</code>).<br>
+Racchiudi tra backtick i nomi che contengono caratteri speciali come il trattino (per esempio `<code> </code>e-mail<code> </code>`).</p>
+<h4>Date e orari</h4>
+<ul>
+<li><code>DATE</code>: data nel formato <code>YYYY-MM-DD</code> (da <code>1000-01-01</code> a <code>9999-12-31</code>).</li>
+<li><code>DATETIME</code>: data e ora nel formato <code>YYYY-MM-DD HH:MM:SS</code>.</li>
+<li><code>TIMESTAMP</code>: data e ora in fuso orario universale (UTC), dal <code>1970</code> al <code>2038</code>.</li>
+<li><code>TIME[(&lt;cifre_frazionarie&gt;)]</code>: orario oppure durata (per esempio <code>TIME(3)</code> include i millisecondi).</li>
+<li><code>YEAR</code>: anno a 4 cifre (da <code>1901</code> a <code>2155</code>).</li>
+</ul>
+<h4>Altri tipi</h4>
+<ul>
+<li><code>BOOLEAN</code> oppure <code>BOOL</code>: vale <code>0</code> per <code>FALSE</code> e <code>1</code> per <code>TRUE</code>.</li>
+<li><code>ENUM(&#x27;&lt;valore1&gt;&#x27;, &#x27;&lt;valore2&gt;&#x27;, ...)</code>: accetta 1 solo valore tra quelli elencati.</li>
+<li><code>SET(&#x27;&lt;valore1&gt;&#x27;, &#x27;&lt;valore2&gt;&#x27;, ...)</code>: accetta 0 oppure più valori tra quelli elencati.</li>
+<li><code>JSON</code>: memorizza un documento <strong>JSON</strong> validato da MySQL.</li>
+</ul>
+<hr>
+<h3>2.2 Creazione e Modifica della Struttura (DDL)</h3>
+<h4>Creare, selezionare ed eliminare un database</h4>
+<pre><code class="lang-sql">-- Sintassi
+CREATE DATABASE [IF NOT EXISTS] &lt;nome_database&gt;
+  [CHARACTER SET &lt;set_caratteri&gt;]
+  [COLLATE &lt;collation&gt;];
+
+USE &lt;nome_database&gt;;
+DROP DATABASE [IF EXISTS] &lt;nome_database&gt;;
+
+-- Esempio
+CREATE DATABASE IF NOT EXISTS Negozio
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+USE Negozio;</code></pre>
+<h4>Creare una tabella e impostare i vincoli</h4>
+<pre><code class="lang-sql">-- Sintassi
+CREATE TABLE [IF NOT EXISTS] &lt;nome_tabella&gt; (
+    &lt;nome_colonna&gt; &lt;tipo_dato&gt; [NOT NULL] [UNIQUE] [AUTO_INCREMENT] [DEFAULT &lt;valore_default&gt;] [PRIMARY KEY] [CHECK (&lt;condizione&gt;)],
+    ...
+    [[CONSTRAINT &lt;nome_chiave_primaria&gt;] PRIMARY KEY (&lt;colonna_pk1&gt;[, &lt;colonna_pk2&gt;, ...]),]
+    [[CONSTRAINT &lt;nome_vincolo_unico&gt;] UNIQUE (&lt;colonna_u1&gt;[, &lt;colonna_u2&gt;, ...]),]
+    [[CONSTRAINT &lt;nome_vincolo_check&gt;] CHECK (&lt;condizione_tupla&gt;), ]
+    [[CONSTRAINT &lt;nome_chiave_esterna&gt;] FOREIGN KEY (&lt;colonna_fk1&gt;[, ...])
+        REFERENCES &lt;tabella_padre&gt;(&lt;colonna_pk_padre1&gt;[, ...])
+        [ON DELETE {RESTRICT | NO ACTION | CASCADE | SET NULL | SET DEFAULT}]
+        [ON UPDATE {RESTRICT | NO ACTION | CASCADE | SET NULL | SET DEFAULT}]]
+);
+
+-- Esempio
+CREATE TABLE Prodotti (
+    id_prodotto INT AUTO_INCREMENT PRIMARY KEY,
+    codice_sku CHAR(10) NOT NULL UNIQUE,
+    nome_prodotto VARCHAR(100) NOT NULL,
+    prezzo_unitario DECIMAL(8,2) NOT NULL CHECK (prezzo_unitario &gt; 0),
+    giacenza INT NOT NULL DEFAULT 0 CHECK (giacenza &gt;= 0),
+    stato ENUM(&#x27;disponibile&#x27;, &#x27;esaurito&#x27;) NOT NULL DEFAULT &#x27;disponibile&#x27;,
+    data_inserimento DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    id_categoria INT,
+    CONSTRAINT fk_prodotti_categorie FOREIGN KEY (id_categoria)
+        REFERENCES Categorie(id_categoria)
+        ON DELETE SET NULL
+        ON UPDATE CASCADE
+);</code></pre>
+<p>Ricorda queste regole importanti sui vincoli:</p>
+<ul>
+<li><strong><code>INSERT</code> con chiave esterna:</strong> MySQL rifiuta l&#x27;inserimento se il valore della <strong>chiave esterna</strong> manca nella <code>&lt;tabella_padre&gt;</code>.</li>
+<li><strong>Azioni <code>ON DELETE</code> e <code>ON UPDATE</code>:</strong> <code>RESTRICT</code> e <code>NO ACTION</code> bloccano l&#x27;operazione se esistono <strong>righe</strong> collegate. <code>CASCADE</code> propaga la modifica oppure l&#x27;eliminazione alle <strong>righe</strong> figlie. <code>SET NULL</code> imposta la <strong>chiave esterna</strong> a <code>NULL</code>. <code>SET DEFAULT</code> imposta il valore predefinito.</li>
+<li><strong>Vincolo <code>CHECK</code>:</strong> MySQL 8.0.16 e versioni successive applicano attivamente ogni vincolo <code>CHECK</code>.</li>
+<li><strong><code>AUTO_INCREMENT</code>:</strong> genera in automatico il numero intero successivo quando ometti la <strong>colonna</strong> in <code>INSERT</code> (oppure passi <code>NULL</code>).</li>
+</ul>
+<h4>Modificare ed eliminare una tabella (<code>ALTER TABLE</code> e <code>DROP TABLE</code>)</h4>
+<pre><code class="lang-sql">-- Sintassi
+ALTER TABLE &lt;nome_tabella&gt; ADD [COLUMN] &lt;nome_colonna&gt; &lt;tipo_dato&gt; [&lt;vincoli&gt;];
+ALTER TABLE &lt;nome_tabella&gt; MODIFY [COLUMN] &lt;nome_colonna&gt; &lt;nuovo_tipo&gt; [&lt;vincoli&gt;];
+ALTER TABLE &lt;nome_tabella&gt; RENAME COLUMN &lt;vecchio_nome&gt; TO &lt;nuovo_nome&gt;;             -- MySQL 8+
+ALTER TABLE &lt;nome_tabella&gt; CHANGE [COLUMN] &lt;vecchio_nome&gt; &lt;nuovo_nome&gt; &lt;tipo_dato&gt;;  -- MySQL &lt; 8
+ALTER TABLE &lt;nome_tabella&gt; DROP [COLUMN] &lt;nome_colonna&gt;;
+ALTER TABLE &lt;nome_tabella&gt; ADD [CONSTRAINT &lt;nome_fk&gt;] FOREIGN KEY (&lt;colonna_fk&gt;)
+    REFERENCES &lt;tabella_padre&gt;(&lt;colonna_pk&gt;)
+    [ON DELETE &lt;azione&gt;] [ON UPDATE &lt;azione&gt;];
+ALTER TABLE &lt;nome_tabella&gt; DROP FOREIGN KEY &lt;nome_fk&gt;;
+DROP TABLE [IF EXISTS] &lt;nome_tabella&gt;;
+
+-- Esempio
+ALTER TABLE Clienti ADD COLUMN telefono VARCHAR(20);
+ALTER TABLE Clienti RENAME COLUMN email TO `e-mail`;
+ALTER TABLE Ordini ADD CONSTRAINT fk_ordini_clienti
+    FOREIGN KEY (id_cliente) REFERENCES Clienti(id_cliente)
+    ON DELETE RESTRICT ON UPDATE CASCADE;</code></pre>
+<h4>Creare ed eliminare un indice (<code>CREATE INDEX</code>)</h4>
+<pre><code class="lang-sql">-- Sintassi
+CREATE [UNIQUE] INDEX &lt;nome_indice&gt;
+ON &lt;nome_tabella&gt; (&lt;colonna1&gt; [ASC | DESC][, &lt;colonna2&gt; [ASC | DESC], ...]);
+
+DROP INDEX &lt;nome_indice&gt; ON &lt;nome_tabella&gt;;
+
+-- Esempio
+CREATE INDEX idx_clienti_cognome ON Clienti (cognome ASC, nome ASC);</code></pre>
+<p>Un <strong>indice</strong> (struttura ad albero B-Tree) velocizza le ricerche <code>SELECT</code>, <code>WHERE</code>, <code>JOIN</code> e <code>ORDER BY</code>.<br>
+Tuttavia occupa spazio su disco e rallenta leggermente <code>INSERT</code>, <code>UPDATE</code> e <code>DELETE</code>.<br>
+MySQL crea gli <strong>indici</strong> in automatico su <code>PRIMARY KEY</code> e <code>UNIQUE</code>.</p>
+<h4>Creare ed eliminare una vista (<code>CREATE VIEW</code>)</h4>
+<p>Una <strong>vista</strong> è una <strong>tabella virtuale</strong> che salva una interrogazione <code>SELECT</code> senza duplicare i dati su disco.<br>
+Usi le <strong>viste</strong> per 3 scopi principali: semplificare interrogazioni complesse, limitare l&#x27;accesso a <strong>colonne</strong> oppure <strong>righe</strong> sensibili e mantenere l&#x27;indipendenza logica del <strong>database</strong>.<br>
+Le <strong>viste</strong> che contengono <code>JOIN</code>, <code>GROUP BY</code>, <code>DISTINCT</code> oppure funzioni di aggregazione servono solo in lettura (non accettano <code>INSERT</code> oppure <code>UPDATE</code> diretti).</p>
+<pre><code class="lang-sql">-- Sintassi
+CREATE [OR REPLACE] VIEW &lt;nome_vista&gt; AS
+&lt;query_select&gt;;
+
+DROP VIEW [IF EXISTS] &lt;nome_vista&gt;;
+
+-- Esempio
+CREATE OR REPLACE VIEW RiepilogoOrdiniClienti AS
+SELECT c.cognome, c.nome, o.id_ordine, o.data_ordine, o.totale_ordine
+FROM Clienti AS c
+JOIN Ordini AS o ON c.id_cliente = o.id_cliente
+WHERE o.stato_ordine = &#x27;confermato&#x27;;</code></pre>
+<h4>Creare un trigger e una procedura (<code>CREATE TRIGGER</code> e <code>CREATE PROCEDURE</code>)</h4>
+<p>Un <strong>trigger</strong> esegue istruzioni SQL in automatico prima oppure dopo un comando <code>INSERT</code>, <code>UPDATE</code> oppure <code>DELETE</code>.<br>
+Leggi i valori precedenti con <code>OLD.&lt;nome_colonna&gt;</code> e i nuovi valori con <code>NEW.&lt;nome_colonna&gt;</code>.</p>
+<pre><code class="lang-sql">-- Sintassi Trigger
+DELIMITER //
+CREATE TRIGGER &lt;nome_trigger&gt;
+{BEFORE | AFTER} {INSERT | UPDATE | DELETE}
+ON &lt;nome_tabella&gt;
+FOR EACH ROW
+BEGIN
+    &lt;istruzioni_sql&gt; -- Usa OLD.&lt;colonna&gt;, NEW.&lt;colonna&gt; e CURRENT_USER()
+END //
+
+-- Sintassi Procedura (Stored Procedure)
+CREATE PROCEDURE &lt;nome_procedura&gt; ([{IN | OUT | INOUT} &lt;parametro&gt; &lt;tipo_dato&gt;[, ...]])
+BEGIN
+    &lt;istruzioni_sql&gt;
+END //
+DELIMITER ;
+
+CALL &lt;nome_procedura&gt; ([&lt;argomento1&gt;, ...]);
+
+-- Esempio Trigger e Procedura
+DELIMITER //
+CREATE TRIGGER trg_log_stato_ordine
+AFTER UPDATE ON Ordini
+FOR EACH ROW
+BEGIN
+    IF NEW.stato_ordine &lt;&gt; OLD.stato_ordine THEN
+        INSERT INTO LogOrdini (id_ordine, vecchio_stato, nuovo_stato, utente_db, data_ora)
+        VALUES (NEW.id_ordine, OLD.stato_ordine, NEW.stato_ordine, CURRENT_USER(), NOW());
+    END IF;
+END //
+
+CREATE PROCEDURE ContaOrdiniCliente (IN p_id_cliente INT, OUT p_totale_ordini INT)
+BEGIN
+    SELECT COUNT(*) INTO p_totale_ordini
+    FROM Ordini
+    WHERE id_cliente = p_id_cliente;
+END //
+DELIMITER ;
+
+CALL ContaOrdiniCliente(10, @numero_ordini);</code></pre>
+<hr>
+<h3>2.3 Inserire, Modificare ed Eliminare Dati (DML)</h3>
+<h4>Inserire nuove righe (<code>INSERT</code>)</h4>
+<pre><code class="lang-sql">-- Sintassi
+INSERT INTO &lt;nome_tabella&gt; [(&lt;colonna1&gt;[, &lt;colonna2&gt;, ...])]
+VALUES (&lt;valore1_a&gt;[, &lt;valore1_b&gt;, ...])[, (&lt;valore2_a&gt;[, &lt;valore2_b&gt;, ...]), ...]
+[ON DUPLICATE KEY UPDATE &lt;colonna&gt; = &lt;espressione&gt;[, ...]];
+
+-- Esempio
+INSERT INTO Clienti (nome, cognome, email, citta)
+VALUES (&#x27;Mario&#x27;, &#x27;Rossi&#x27;, &#x27;mario.rossi@esempio.it&#x27;, &#x27;Catania&#x27;),
+       (&#x27;Laura&#x27;, &#x27;Bianchi&#x27;, &#x27;laura.bianchi@esempio.it&#x27;, &#x27;Milano&#x27;);
+
+-- Esempio Upsert: aggiorna la giacenza se codice_sku esiste già
+INSERT INTO Prodotti (codice_sku, nome_prodotto, prezzo_unitario, giacenza)
+VALUES (&#x27;SKU-000100&#x27;, &#x27;Tastiera meccanica&#x27;, 79.90, 15)
+ON DUPLICATE KEY UPDATE giacenza = giacenza + VALUES(giacenza);</code></pre>
+<p>Puoi omettere l&#x27;elenco delle <strong>colonne</strong> quando fornisci i valori per tutte le <strong>colonne</strong> nell&#x27;ordine esatto della <strong>tabella</strong>.<br>
+Puoi usare le parole chiave <code>NULL</code> e <code>DEFAULT</code> al posto di un valore.</p>
+<h4>Modificare righe esistenti (<code>UPDATE</code>)</h4>
+<pre><code class="lang-sql">-- Sintassi
+UPDATE &lt;nome_tabella&gt;
+[JOIN &lt;altra_tabella_o_subquery&gt; ON &lt;condizione_join&gt;]
+SET &lt;colonna1&gt; = &lt;espressione1&gt;[, &lt;colonna2&gt; = &lt;espressione2&gt;, ...]
+[WHERE &lt;condizione_filtro&gt;];
+
+-- Esempio semplice
+UPDATE Prodotti
+SET prezzo_unitario = prezzo_unitario * 1.10
+WHERE id_categoria = 3;
+
+-- Esempio con tabella derivata (aggiorna totale_ordine dalla somma dei dettagli)
+UPDATE Ordini AS o
+JOIN (
+    SELECT id_ordine, SUM(quantita * prezzo_vendita) AS importo_calcolato
+    FROM DettagliOrdine
+    GROUP BY id_ordine
+) AS calcoli ON o.id_ordine = calcoli.id_ordine
+SET o.totale_ordine = calcoli.importo_calcolato
+WHERE o.stato_ordine = &#x27;aperto&#x27;;</code></pre>
+<h4>Eliminare righe (<code>DELETE</code>)</h4>
+<pre><code class="lang-sql">-- Sintassi
+DELETE FROM &lt;nome_tabella&gt;
+[WHERE &lt;condizione_filtro&gt;];
+
+-- Esempio
+DELETE FROM Ordini
+WHERE stato_ordine = &#x27;annullato&#x27; AND data_ordine &lt; &#x27;2024-01-01&#x27;;</code></pre>
+<hr>
+<h3>2.4 Interrogare il Database (<code>SELECT</code>)</h3>
+<h4>Ordine esatto delle clausole</h4>
+<p>Scrivi sempre le clausole di una <code>SELECT</code> in questo ordine preciso:</p>
+<pre><code class="lang-sql">SELECT [DISTINCT] &lt;colonna_o_espressione&gt; [[AS] &lt;alias_colonna&gt;][, ...]
+FROM &lt;tabella_principale&gt; [[AS] &lt;alias_principale&gt;]
+[[INNER | LEFT [OUTER] | RIGHT [OUTER] | CROSS | NATURAL] JOIN &lt;tabella_collegata&gt; [[AS] &lt;alias_collegata&gt;]
+    [ON &lt;condizione_join&gt; | USING (&lt;colonna_comune&gt;[, ...])]]
+[WHERE &lt;condizione_su_righe&gt;]
+[GROUP BY &lt;colonna_raggruppamento1&gt;[, &lt;colonna_raggruppamento2&gt;, ...]]
+[HAVING &lt;condizione_su_gruppi&gt;]
+[ORDER BY &lt;colonna_ordinamento1&gt; [ASC | DESC][, &lt;colonna_ordinamento2&gt; [ASC | DESC], ...]]
+[LIMIT &lt;numero_righe&gt; [OFFSET &lt;scostamento&gt;]];</code></pre>
+<h4>Collegare più tabelle (<code>JOIN</code>)</h4>
+<ul>
+<li><strong>Prodotto cartesiano con <code>WHERE</code>:</strong></li>
+</ul>
+<pre><code class="lang-sql">  SELECT Clienti.cognome, Ordini.data_ordine
+  FROM Clienti, Ordini
+  WHERE Clienti.id_cliente = Ordini.id_cliente;</code></pre>
+<ul>
+<li><strong><code>INNER JOIN ... ON</code>:</strong> restituisce solo le <strong>righe</strong> presenti in entrambe le <strong>tabelle</strong> (la parola <code>INNER</code> è facoltativa).</li>
+</ul>
+<pre><code class="lang-sql">  SELECT c.cognome, o.id_ordine, o.totale_ordine
+  FROM Clienti AS c
+  [INNER] JOIN Ordini AS o ON c.id_cliente = o.id_cliente;</code></pre>
+<ul>
+<li><strong><code>LEFT [OUTER] JOIN ... ON</code>:</strong> restituisce tutte le <strong>righe</strong> della <strong>tabella</strong> a sinistra, più le corrispondenze di destra (<code>NULL</code> se mancano).</li>
+<li class="sub-item">Usa <code>WHERE &lt;chiave_destra&gt; IS NULL</code> per trovare gli elementi senza corrispondenza (per esempio i clienti senza ordini):</li>
+</ul>
+<pre><code class="lang-sql">    SELECT c.id_cliente, c.cognome
+    FROM Clienti AS c
+    LEFT JOIN Ordini AS o ON c.id_cliente = o.id_cliente
+    WHERE o.id_ordine IS NULL;</code></pre>
+<ul>
+<li class="sub-item">Metti i filtri sulla <strong>tabella</strong> di destra dentro <code>ON</code> per mantenere i conteggi pari a <code>0</code>:</li>
+</ul>
+<pre><code class="lang-sql">    SELECT c.id_cliente, c.cognome, COUNT(o.id_ordine) AS numero_ordini_2025
+    FROM Clienti AS c
+    LEFT JOIN Ordini AS o ON c.id_cliente = o.id_cliente AND YEAR(o.data_ordine) = 2025
+    GROUP BY c.id_cliente, c.cognome;</code></pre>
+<ul>
+<li><strong><code>RIGHT [OUTER] JOIN ... ON</code>:</strong> mantiene tutte le <strong>righe</strong> della <strong>tabella</strong> a destra.</li>
+<li><strong><code>SELF JOIN</code>:</strong> collega una <strong>tabella</strong> a sé stessa usando 2 alias diversi (per esempio <code>FROM Clienti AS cliente1 JOIN Clienti AS cliente2 ON cliente1.citta = cliente2.citta AND cliente1.id_cliente &lt; cliente2.id_cliente</code>).</li>
+<li><strong><code>JOIN ... USING (&lt;colonna_comune&gt;[, ...])</code>:</strong> unisce 2 <strong>tabelle</strong> tramite <strong>colonne</strong> con lo stesso nome (per esempio <code>FROM Clienti JOIN Ordini USING (id_cliente)</code>).</li>
+<li><strong><code>NATURAL JOIN</code>:</strong> unisce 2 <strong>tabelle</strong> in automatico su tutte le <strong>colonne</strong> con lo stesso nome.</li>
+</ul>
+<h4>Filtrare le righe (<code>WHERE</code>)</h4>
+<ul>
+<li><strong>Confronto:</strong> <code>=</code>, <code>&lt;&gt;</code> oppure <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>.</li>
+<li><strong>Operatori logici:</strong> <code>AND</code>, <code>OR</code>, <code>NOT</code>.</li>
+<li><strong>Intervallo:</strong> <code>&lt;nome_colonna&gt; [NOT] BETWEEN &lt;estremo_inf&gt; AND &lt;estremo_sup&gt;</code> include entrambi gli estremi (per esempio <code>prezzo_unitario BETWEEN 10.00 AND 50.00</code>).</li>
+<li><strong>Elenco di valori:</strong> <code>&lt;nome_colonna&gt; [NOT] IN (&lt;valore1&gt;, &lt;valore2&gt;, ...)</code> oppure <code>&lt;nome_colonna&gt; [NOT] IN (&lt;subquery&gt;)</code> (per esempio <code>citta IN (&#x27;Catania&#x27;, &#x27;Palermo&#x27;, &#x27;Messina&#x27;)</code>).</li>
+<li><strong>Ricerca testuale:</strong> <code>&lt;nome_colonna&gt; [NOT] LIKE &#x27;&lt;modello&gt;&#x27;</code>. Il simbolo <code>%</code> sostituisce <code>0</code> oppure più caratteri; il simbolo <code>_</code> sostituisce esattamente <code>1</code> carattere (per esempio <code>cognome LIKE &#x27;Ros%&#x27;</code>).</li>
+<li><strong>Valori nulli:</strong> usa <code>IS NULL</code> oppure <code>IS NOT NULL</code>. Le funzioni di aggregazione ignorano i valori <code>NULL</code>.</li>
+</ul>
+<h4>Funzioni di aggregazione, <code>GROUP BY</code> e <code>HAVING</code></h4>
+<ul>
+<li><code>COUNT(*)</code>: conta tutte le <strong>righe</strong> e restituisce <code>0</code> se il risultato è vuoto.</li>
+<li><code>COUNT([DISTINCT] &lt;nome_colonna&gt;)</code>: conta i valori presenti (oppure distinti).</li>
+<li><code>SUM([DISTINCT] &lt;nome_colonna&gt;)</code>: calcola la somma.</li>
+<li><code>AVG([DISTINCT] &lt;nome_colonna&gt;)</code>: calcola la media.</li>
+<li><code>MIN(&lt;nome_colonna&gt;)</code> e <code>MAX(&lt;nome_colonna&gt;)</code>: trovano il valore minimo e massimo.</li>
+</ul>
+<p>Quando usi <code>GROUP BY</code>, scrivi nella <code>SELECT</code> solo le <strong>colonne</strong> del <code>GROUP BY</code> e le funzioni di aggregazione.<br>
+Distingui bene <code>WHERE</code> da <code>HAVING</code>:</p>
+<ul>
+<li><strong><code>WHERE</code></strong> filtra le singole <strong>righe</strong> <em>prima</em> del <code>GROUP BY</code> e accetta solo condizioni sulle <strong>colonne</strong> (senza funzioni di aggregazione).</li>
+<li><strong><code>HAVING</code></strong> filtra i gruppi <em>dopo</em> il <code>GROUP BY</code> e accetta funzioni di aggregazione come <code>COUNT</code>, <code>SUM</code> e <code>AVG</code>.</li>
+</ul>
+<pre><code class="lang-sql">SELECT c.citta, COUNT(o.id_ordine) AS totale_ordini, SUM(o.totale_ordine) AS fatturato_citta
+FROM Clienti AS c
+JOIN Ordini AS o ON c.id_cliente = o.id_cliente
+GROUP BY c.citta
+HAVING COUNT(o.id_ordine) &gt; 5
+ORDER BY fatturato_citta DESC;</code></pre>
+<h4>Sottointerrogazioni (Subquery) e Unione di risultati</h4>
+<ul>
+<li><strong>Subquery con valore singolo:</strong></li>
+</ul>
+<pre><code class="lang-sql">  SELECT nome_prodotto, prezzo_unitario
+  FROM Prodotti
+  WHERE prezzo_unitario = (SELECT MAX(prezzo_unitario) FROM Prodotti);</code></pre>
+<ul>
+<li><strong>Massimo di un&#x27;aggregazione (include eventuali pari merito):</strong></li>
+</ul>
+<pre><code class="lang-sql">  SELECT id_categoria, COUNT(*) AS numero_prodotti
+  FROM Prodotti
+  GROUP BY id_categoria
+  HAVING COUNT(*) &gt;= ALL (
+      SELECT COUNT(*) FROM Prodotti GROUP BY id_categoria
+  );</code></pre>
+<ul>
+<li><strong>Subquery correlata (prodotto più economico di ogni categoria):</strong></li>
+</ul>
+<pre><code class="lang-sql">  SELECT p_esterno.id_categoria, p_esterno.nome_prodotto, p_esterno.prezzo_unitario
+  FROM Prodotti AS p_esterno
+  WHERE p_esterno.prezzo_unitario = (
+      SELECT MIN(p_interno.prezzo_unitario)
+      FROM Prodotti AS p_interno
+      WHERE p_interno.id_categoria = p_esterno.id_categoria
+  );</code></pre>
+<ul>
+<li><strong>Tabella derivata dentro <code>FROM</code> (calcola la media dei conteggi):</strong></li>
+</ul>
+<pre><code class="lang-sql">  SELECT AVG(conteggi.ordini_per_cliente) AS media_ordini_cliente
+  FROM (
+      SELECT id_cliente, COUNT(*) AS ordini_per_cliente
+      FROM Ordini
+      GROUP BY id_cliente
+  ) AS conteggi;</code></pre>
+<ul>
+<li><strong>Differenza tra <code>ANY</code>, <code>ALL</code> ed <code>EXISTS</code>:</strong></li>
+<li class="sub-item"><code>ANY</code> e <code>ALL</code> confrontano un valore tramite un operatore (<code>=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>) con almeno 1 elemento (<code>ANY</code>) oppure con tutti gli elementi (<code>ALL</code>) della sottointerrogazione.</li>
+<li class="sub-item"><code>EXISTS</code> è un test logico (vero/falso) che controlla se la sottointerrogazione correlata trova almeno 1 <strong>riga</strong>.</li>
+</ul>
+<pre><code class="lang-sql">  -- Esempio ANY: prodotti più cari di almeno 1 prodotto della categoria 2
+  SELECT nome_prodotto, prezzo_unitario
+  FROM Prodotti
+  WHERE prezzo_unitario &gt; ANY (SELECT prezzo_unitario FROM Prodotti WHERE id_categoria = 2);
+
+  -- Esempio EXISTS: clienti che hanno almeno 1 ordine superiore a 500 euro
+  SELECT c.cognome, c.nome
+  FROM Clienti AS c
+  WHERE EXISTS (
+      SELECT 1 FROM Ordini AS o WHERE o.id_cliente = c.id_cliente AND o.totale_ordine &gt; 500
+  );</code></pre>
+<ul>
+<li><strong>Nota MySQL su <code>LIMIT</code> dentro <code>IN</code>:</strong> in MySQL racchiudi una sottointerrogazione con <code>LIMIT</code> dentro una <strong>tabella derivata</strong> (per esempio <code>WHERE id_prodotto IN (SELECT id_prodotto FROM (SELECT id_prodotto FROM Prodotti ORDER BY prezzo_unitario DESC LIMIT 3) AS top3)</code>).</li>
+<li><strong>Unione di risultati:</strong> <code>&lt;query_select_1&gt; UNION [ALL] &lt;query_select_2&gt;</code>. <code>UNION</code> rimuove i duplicati; <code>UNION ALL</code> li mantiene tutti.</li>
+</ul>
+<h4>Funzioni per condizioni, testi, numeri e date</h4>
+<ul>
+<li><strong>Valori nulli e scelte:</strong></li>
+<li class="sub-item"><code>COALESCE(&lt;espressione1&gt;, &lt;espressione2&gt;[, ...])</code> e <code>IFNULL(&lt;espressione&gt;, &lt;valore_alternativo&gt;)</code>: restituiscono il primo valore diverso da <code>NULL</code> (per esempio <code>COALESCE(SUM(totale_ordine), 0)</code>).</li>
+<li class="sub-item"><code>CASE WHEN &lt;condizione1&gt; THEN &lt;risultato1&gt; [WHEN &lt;condizione2&gt; THEN &lt;risultato2&gt; ...] [ELSE &lt;risultato_default&gt;] END</code></li>
+<li class="sub-item"><strong>Conteggio condizionale e percentuale:</strong> <code>ROUND(SUM(CASE WHEN stato_ordine = &#x27;confermato&#x27; THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2)</code>.</li>
+<li><strong>Testi e numeri:</strong></li>
+<li class="sub-item"><code>CONCAT(&lt;stringa1&gt;, &lt;stringa2&gt;[, ...])</code>, <code>UPPER(&lt;stringa&gt;)</code>, <code>LOWER(&lt;stringa&gt;)</code>, <code>LENGTH(&lt;stringa&gt;)</code>.</li>
+<li class="sub-item"><code>ROUND(&lt;numero&gt;[, &lt;cifre_decimali&gt;])</code>, <code>GREATEST(&lt;val1&gt;, &lt;val2&gt;[, ...])</code>, <code>LEAST(&lt;val1&gt;, &lt;val2&gt;[, ...])</code>.</li>
+<li><strong>Date e orari:</strong></li>
+<li class="sub-item"><code>CURDATE()</code> oppure <code>CURRENT_DATE()</code>, <code>CURRENT_TIME()</code>, <code>NOW()</code> oppure <code>CURRENT_TIMESTAMP</code>.</li>
+<li class="sub-item"><code>DATE(&lt;data_ora&gt;)</code>, <code>TIME(&lt;data_ora&gt;)</code>, <code>YEAR(&lt;data&gt;)</code>, <code>MONTH(&lt;data&gt;)</code>, <code>DAY(&lt;data&gt;)</code>.</li>
+<li class="sub-item"><code>EXTRACT({YEAR | MONTH | DAY | HOUR | MINUTE | SECOND} FROM &lt;data_ora&gt;)</code>.</li>
+<li class="sub-item"><code>DATEDIFF(&lt;data_fine&gt;, &lt;data_inizio&gt;)</code> calcola la differenza in giorni.</li>
+<li class="sub-item"><code>TIMESTAMPDIFF({SECOND | MINUTE | HOUR | DAY | MONTH | YEAR}, &lt;data_inizio&gt;, &lt;data_fine&gt;)</code> calcola la differenza nell&#x27;unità scelta.</li>
+<li class="sub-item"><code>DATE_ADD(&lt;data&gt;, INTERVAL &lt;numero&gt; {DAY | MONTH | YEAR})</code> e <code>DATE_SUB(&lt;data&gt;, INTERVAL &lt;numero&gt; {DAY | MONTH | YEAR})</code>.</li>
+</ul>
+<hr>
+<h3>2.5 Transazioni, Concorrenza (ACID) e Permessi (DCL)</h3>
+<h4>Transazioni e proprietà ACID</h4>
+<p>Una <strong>transazione</strong> raggruppa più operazioni SQL in 1 sola unità indivisibile.<br>
+Garantisce 4 proprietà (<strong>ACID</strong>): <strong>Atomicità</strong>, <strong>Consistenza</strong>, <strong>Isolamento</strong> e <strong>Durabilità</strong>.</p>
+<pre><code class="lang-sql">-- Sintassi
+START TRANSACTION;
+-- Scrivi qui le operazioni SQL (per esempio SELECT ... FOR UPDATE, UPDATE, INSERT)
+{COMMIT | ROLLBACK};
+
+-- Esempio: blocca la riga del prodotto per evitare vendite doppie simultanee
+START TRANSACTION;
+SELECT giacenza FROM Prodotti WHERE id_prodotto = 12 FOR UPDATE;
+UPDATE Prodotti SET giacenza = giacenza - 1 WHERE id_prodotto = 12 AND giacenza &gt;= 1;
+COMMIT;</code></pre>
+<ul>
+<li><strong>Anomalie di concorrenza:</strong> <em>Lost Update</em> (aggiornamento perso), <em>Dirty Read</em> (lettura sporca), <em>Non-Repeatable Read</em> (lettura incoerente), <em>Phantom Read</em> (righe fantasma) e <em>Deadlock</em> (blocco reciproco).</li>
+<li><strong>Livelli di isolamento (dal meno al più restrittivo):</strong> <code>READ UNCOMMITTED</code> (nessuna protezione), <code>READ COMMITTED</code> (evita <em>Dirty Read</em>), <code>REPEATABLE READ</code> (valore predefinito in MySQL; evita anche <em>Non-Repeatable Read</em>), <code>SERIALIZABLE</code> (evita tutte le anomalie, incluse <em>Phantom Read</em>).</li>
+<li><strong>Controllo accessi concorrenti e deadlock:</strong> protocollo <em>Two-Phase Locking (2PL)</em> con blocchi condivisi (<code>S</code>, lettura) ed esclusivi (<code>X</code>, scrittura tramite <code>SELECT ... FOR UPDATE</code>) e <em>Multi-Version Concurrency Control (MVCC)</em>. Il DBMS risolve un <em>deadlock</em> tramite timeout oppure annullando (<code>ROLLBACK</code>) 1 delle transazioni coinvolte.</li>
+</ul>
+<h4>Utenti, ruoli e permessi (DCL)</h4>
+<p>Applica sempre il <strong>principio del minimo privilegio</strong>: assegna a ogni utente solo i permessi strettamente necessari.<br>
+Per nascondere <strong>colonne</strong> sensibili oppure filtrare <strong>righe</strong>, crea prima una <strong>vista</strong> (<code>CREATE VIEW</code>) e concedi <code>GRANT SELECT</code> solo sulla <strong>vista</strong>.</p>
+<pre><code class="lang-sql">-- Sintassi
+CREATE USER [IF NOT EXISTS] &#x27;&lt;nome_utente&gt;&#x27;@&#x27;&lt;host_o_ip&gt;&#x27; IDENTIFIED BY &#x27;&lt;password&gt;&#x27;;
+CREATE ROLE [IF NOT EXISTS] &#x27;&lt;nome_ruolo&gt;&#x27;;
+GRANT {&lt;privilegio1&gt;[, &lt;privilegio2&gt;, ...] | ALL PRIVILEGES} ON &lt;nome_database&gt;.{&lt;nome_tabella&gt; | *} TO {&#x27;&lt;nome_utente&gt;&#x27;@&#x27;&lt;host_o_ip&gt;&#x27; | &#x27;&lt;nome_ruolo&gt;&#x27;};
+GRANT &#x27;&lt;nome_ruolo&gt;&#x27; TO &#x27;&lt;nome_utente&gt;&#x27;@&#x27;&lt;host_o_ip&gt;&#x27;;
+REVOKE {&lt;privilegio1&gt;[, ...] | ALL PRIVILEGES} ON &lt;nome_database&gt;.{&lt;nome_tabella&gt; | *} FROM {&#x27;&lt;nome_utente&gt;&#x27;@&#x27;&lt;host_o_ip&gt;&#x27; | &#x27;&lt;nome_ruolo&gt;&#x27;};
+[FLUSH PRIVILEGES;]
+
+-- Esempio
+CREATE USER IF NOT EXISTS &#x27;operatore_ordini&#x27;@&#x27;192.168.6.6&#x27; IDENTIFIED BY &#x27;PasswordSicura1!&#x27;;
+CREATE ROLE IF NOT EXISTS &#x27;lettore_catalogo&#x27;;
+GRANT SELECT ON Negozio.Prodotti TO &#x27;lettore_catalogo&#x27;;
+GRANT &#x27;lettore_catalogo&#x27; TO &#x27;operatore_ordini&#x27;@&#x27;192.168.6.6&#x27;;
+GRANT SELECT, INSERT, UPDATE ON Negozio.Ordini TO &#x27;operatore_ordini&#x27;@&#x27;192.168.6.6&#x27;;
+REVOKE UPDATE ON Negozio.Ordini FROM &#x27;operatore_ordini&#x27;@&#x27;192.168.6.6&#x27;;
+FLUSH PRIVILEGES;</code></pre>
+<hr>
+<h2>3. HyperText Markup Language (HTML5) e Cascading Style Sheets (CSS3)</h2>
+<h3>3.1 Struttura e Tag Principali</h3>
+<p>Usa questi <strong>tag HTML5</strong> per costruire la struttura di ogni pagina Web.</p>
+<table><thead><tr><th>Tag</th><th>Funzione</th><th>Esempio oppure nota</th></tr></thead><tbody>
+<tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>Dichiara il documento HTML5</td><td>Scrivilo nella prima riga, fuori da <code>&lt;html&gt;</code></td></tr>
+<tr><td><code>&lt;html&gt;...&lt;/html&gt;</code></td><td>Racchiude l&#x27;intera pagina</td><td><code>&lt;html lang=&quot;it&quot;&gt;</code></td></tr>
+<tr><td><code>&lt;head&gt;...&lt;/head&gt;</code></td><td>Contiene metadati e risorse</td><td>Inserisci qui <code>&lt;title&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;link&gt;</code>, <code>&lt;style&gt;</code>, <code>&lt;script&gt;</code></td></tr>
+<tr><td><code>&lt;meta charset=&quot;UTF-8&quot;&gt;</code></td><td>Imposta la codifica dei caratteri</td><td>Inseriscilo dentro <code>&lt;head&gt;</code></td></tr>
+<tr><td><code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;</code></td><td>Adatta la pagina a smartphone e tablet</td><td>Indispensabile per il design adattivo (<em>responsive</em>)</td></tr>
+<tr><td><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;stile.css&quot;&gt;</code></td><td>Collega un foglio di stile CSS esterno</td><td>Inseriscilo dentro <code>&lt;head&gt;</code></td></tr>
+<tr><td><code>&lt;body&gt;...&lt;/body&gt;</code></td><td>Contiene la parte visibile della pagina</td><td>Inserisci qui titoli, testi, tabelle e moduli</td></tr>
+<tr><td><code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code></td><td>Tag semantici di struttura</td><td>Organizzano le sezioni principali della pagina</td></tr>
+<tr><td><code>&lt;div&gt;</code>, <code>&lt;span&gt;</code></td><td>Contenitori generici</td><td><code>div</code> va a capo; <code>span</code> resta sulla stessa riga. Usali con <code>class</code> e <code>id</code></td></tr>
+<tr><td><code>&lt;h1&gt;</code> fino a <code>&lt;h6&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code></td><td>Titoli, paragrafi, a capo, linea</td><td><code>&lt;h1&gt;</code> indica il titolo principale</td></tr>
+<tr><td><code>&lt;em&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;small&gt;</code>, <code>&lt;sub&gt;</code>, <code>&lt;sup&gt;</code></td><td>Stile del testo</td><td>Corsivo, grassetto, piccolo, pedice, apice</td></tr>
+<tr><td><code>&lt;a href=&quot;url&quot;&gt;testo&lt;/a&gt;</code></td><td>Collegamento ipertestuale</td><td>Supporta <code>mailto:info@esempio.it</code> e <code>target=&quot;_blank&quot;</code></td></tr>
+<tr><td><code>&lt;img src=&quot;foto.jpg&quot; alt=&quot;descrizione&quot; width=&quot;120&quot; height=&quot;60&quot; usemap=&quot;#mappa&quot;&gt;</code></td><td>Immagine (anche collegata a mappa)</td><td>Scrivi sempre <code>alt</code> per l&#x27;accessibilità; usa <code>usemap</code> per collegare una <code>&lt;map&gt;</code></td></tr>
+<tr><td><code>&lt;video controls&gt;&lt;source src=&quot;video.mp4&quot; type=&quot;video/mp4&quot;&gt;&lt;track src=&quot;sub.vtt&quot; kind=&quot;subtitles&quot; srclang=&quot;it&quot;&gt;&lt;/video&gt;</code></td><td>Video con sottotitoli</td><td>Tag multimediale HTML5</td></tr>
+<tr><td><code>&lt;map name=&quot;mappa&quot;&gt;&lt;area shape=&quot;rect&quot; coords=&quot;...&quot; href=&quot;...&quot;&gt;&lt;/map&gt;</code></td><td>Immagine con aree cliccabili</td><td>In alternativa usa una grafica vettoriale <code>&lt;svg&gt;</code> con <code>&lt;path&gt;</code></td></tr>
+</tbody></table>
+<h3>3.2 Liste e Tabelle</h3>
+<ul>
+<li><strong>Liste:</strong> usa <code>&lt;ul&gt;</code> per una lista puntata, <code>&lt;ol&gt;</code> per una lista numerata e <code>&lt;li&gt;</code> per ogni voce.</li>
+<li><strong>Tabelle:</strong> usa <code>&lt;table&gt;</code>, <code>&lt;caption&gt;</code> (titolo), <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tr&gt;</code> (riga), <code>&lt;th&gt;</code> (intestazione) e <code>&lt;td&gt;</code> (dato).</li>
+</ul>
+<pre><code class="lang-html">&lt;table&gt;
+  &lt;caption&gt;Elenco Clienti&lt;/caption&gt;
+  &lt;tr&gt;&lt;th&gt;Nome&lt;/th&gt;&lt;th&gt;Cognome&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Mario&lt;/td&gt;&lt;td&gt;Rossi&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+<h3>3.3 Moduli (Form) HTML5</h3>
+<p>Usa il tag <code>&lt;form&gt;</code> per inviare dati al server.<br>
+Scegli <code>method=&quot;GET&quot;</code> per ricerche e filtri visibili nell&#x27;indirizzo Web.<br>
+Scegli <code>method=&quot;POST&quot;</code> per login, inserimenti e modifiche.<br>
+Aggiungi <code>enctype=&quot;multipart/form-data&quot;</code> ogni volta che il modulo include <code>&lt;input type=&quot;file&quot;&gt;</code>.</p>
+<pre><code class="lang-html">&lt;form action=&quot;elabora.php&quot; method=&quot;POST&quot; enctype=&quot;multipart/form-data&quot;&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Dati Cliente&lt;/legend&gt;
+    &lt;label for=&quot;nome&quot;&gt;Nome:&lt;/label&gt;
+    &lt;input type=&quot;text&quot; id=&quot;nome&quot; name=&quot;nome&quot; placeholder=&quot;Scrivi il nome&quot; maxlength=&quot;50&quot; required&gt;
+
+    &lt;input type=&quot;password&quot; name=&quot;password&quot; required&gt;
+    &lt;input type=&quot;email&quot; name=&quot;email&quot;&gt;
+    &lt;input type=&quot;number&quot; name=&quot;eta&quot; min=&quot;1&quot; max=&quot;120&quot;&gt;
+    &lt;input type=&quot;date&quot; name=&quot;data_nascita&quot;&gt;
+    &lt;input type=&quot;time&quot; name=&quot;ora&quot;&gt;
+    &lt;input type=&quot;hidden&quot; name=&quot;id_cliente&quot; value=&quot;42&quot;&gt;
+    &lt;input type=&quot;file&quot; name=&quot;allegato&quot;&gt;
+
+    &lt;input type=&quot;radio&quot; name=&quot;sesso&quot; value=&quot;M&quot;&gt; M
+    &lt;input type=&quot;radio&quot; name=&quot;sesso&quot; value=&quot;F&quot;&gt; F
+
+    &lt;input type=&quot;checkbox&quot; name=&quot;mezzi[]&quot; value=&quot;auto&quot;&gt; Auto
+    &lt;input type=&quot;checkbox&quot; name=&quot;mezzi[]&quot; value=&quot;bici&quot;&gt; Bici
+
+    &lt;select name=&quot;id_categoria&quot;&gt;
+      &lt;option value=&quot;1&quot;&gt;Informatica&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;select name=&quot;etichette[]&quot; multiple&gt;
+      &lt;option value=&quot;offerta&quot;&gt;Offerta&lt;/option&gt;
+    &lt;/select&gt;
+
+    &lt;textarea name=&quot;note&quot; rows=&quot;4&quot; cols=&quot;40&quot; maxlength=&quot;160&quot;&gt;&lt;/textarea&gt;
+
+    &lt;button type=&quot;submit&quot;&gt;Invia&lt;/button&gt;
+    &lt;input type=&quot;submit&quot; value=&quot;Invia&quot;&gt;
+    &lt;input type=&quot;reset&quot; value=&quot;Pulisci&quot;&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;</code></pre>
+<p>Altri valori utili per l&#x27;attributo <code>type</code> sono: <code>button</code>, <code>color</code>, <code>datetime-local</code>, <code>image</code>, <code>month</code>, <code>range</code>, <code>search</code>, <code>tel</code>, <code>url</code> e <code>week</code>.</p>
+<h3>3.4 Stile e Design Adattivo (CSS3)</h3>
+<p>Per rendere una pagina leggibile su desktop, tablet e smartphone applica i 4 principi del <strong>Responsive Web Design</strong> (approccio <em>mobile-first</em>):</p>
+<ul>
+<li>Usa il tag <code>&lt;meta name=&quot;viewport&quot;&gt;</code> in <code>&lt;head&gt;</code>.</li>
+<li>Imposta <strong>griglie fluide</strong> con <strong>Flexbox</strong> (<code>display: flex</code>) oppure <strong>CSS Grid</strong> (<code>display: grid</code>) e unità relative (<code>%</code>, <code>rem</code>, <code>vw</code>).</li>
+<li>Rendi le immagini flessibili con <code>max-width: 100%; height: auto;</code>.</li>
+<li>Adatta colonne e spaziature con le <strong>Media Query</strong> (<code>@media</code>).</li>
+</ul>
+<pre><code class="lang-css">/* Selettori: nome tag, .classe, #identificatore */
+body { font-family: Verdana, Arial, sans-serif; margin: 0; }
+img { max-width: 100%; height: auto; }
+.layout { display: flex; gap: 16px; max-width: 1000px; margin: auto; }
+.menu { flex: 1; }
+.contenuto { flex: 3; }
+
+/* Media Query per schermi piccoli e tablet */
+@media (max-width: 768px) {
+  .layout { flex-direction: column; padding: 8px; }
+}</code></pre>
+<hr>
+<h2>4. PHP 8+: Sintassi, Oggetti, Database, Sicurezza e Scambio Dati</h2>
+<h3>4.1 Variabili, Operatori, Testi e Array</h3>
+<table><thead><tr><th>Concetto</th><th>Sintassi ed esempio</th><th>Regola pratica</th></tr></thead><tbody>
+<tr><td><strong>Variabile</strong></td><td><code>$prezzo = 15; $citta = &quot;Catania&quot;;</code></td><td>Inizia sempre con <code>$</code> e cambia tipo in automatico</td></tr>
+<tr><td><strong>Operatori aritmetici</strong></td><td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>, <code>**</code>, <code>intdiv($a, $b)</code></td><td><code>/</code> produce un decimale se serve; <code>intdiv</code> calcola il quoziente intero</td></tr>
+<tr><td><strong>Confronto</strong></td><td><code>==</code>, <code>===</code>, <code>!=</code>, <code>&lt;&gt;</code>, <code>!==</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></td><td><code>===</code> e <code>!==</code> confrontano sia il valore sia il tipo</td></tr>
+<tr><td><strong>Logici e ternario</strong></td><td><code>&amp;&amp;</code>, <code>||</code>, <code>!</code>, <code>$condizione ? $vero : $falso</code></td><td>Valutano solo le espressioni necessarie</td></tr>
+<tr><td><strong>Valore predefinito</strong></td><td><code>$citta = $_POST[&#x27;citta&#x27;] ?? &#x27;&#x27;;</code></td><td>Usa il valore a destra quando manca la chiave</td></tr>
+<tr><td><strong>Testi (stringhe)</strong></td><td><code>&quot;Ciao $nome&quot;</code> oppure <code>&#x27;Ciao &#x27; . $nome</code></td><td>Le doppie virgolette leggono le variabili; il punto <code>.</code> unisce 2 testi</td></tr>
+<tr><td><strong>Array numerico</strong></td><td><code>$numeri = [10, 20]; $numeri[0] = 5; $numeri[] = 30;</code></td><td>Il primo elemento ha indice <code>0</code></td></tr>
+<tr><td><strong>Array associativo</strong></td><td><code>$cliente = [&#x27;nome&#x27; =&gt; &#x27;Mario&#x27;, &#x27;eta&#x27; =&gt; 25];</code></td><td>Usa chiavi testuali al posto dei numeri</td></tr>
+<tr><td><strong>Stampa HTML</strong></td><td><code>echo &quot;&lt;h1&gt;$titolo&lt;/h1&gt;&quot;;</code> oppure <code>&lt;?= htmlspecialchars($testo) ?&gt;</code></td><td>Usa sempre <code>htmlspecialchars($s, ENT_QUOTES, &#x27;UTF-8&#x27;)</code> contro attacchi <strong>XSS</strong></td></tr>
+<tr><td><strong>Funzioni utili</strong></td><td><code>isset()</code>, <code>empty()</code>, <code>trim()</code>, <code>intval()</code>, <code>floatval()</code>, <code>number_format($n, 2, &#x27;,&#x27;, &#x27;.&#x27;)</code>, <code>urlencode()</code>, <code>http_build_query()</code>, <code>count()</code>, <code>explode(&#x27;,&#x27;, $testo)</code>, <code>implode(&#x27;,&#x27;, $lista)</code>, <code>file($percorso)</code>, <code>unlink($percorso)</code>, <code>filter_input(INPUT_POST, &#x27;id&#x27;, FILTER_VALIDATE_INT)</code></td><td>Validazione, pulizia spazi, numeri, URL, CSV e file</td></tr>
+<tr><td><strong>Inclusione file</strong></td><td><code>require_once &#x27;config.php&#x27;;</code> oppure <code>include &#x27;intestazione.php&#x27;;</code></td><td><code>require_once</code> blocca lo script se il file manca</td></tr>
+</tbody></table>
+<h3>4.2 Decisioni, Cicli, Funzioni e Programmazione a Oggetti (OOP)</h3>
+<pre><code class="lang-php">// Selezione
+if ($totale &gt; 100) {
+    // istruzioni
+} elseif ($totale === 100) {
+    // istruzioni
+} else {
+    // istruzioni
+}
+
+// Cicli
+while ($condizione) { /* istruzioni */ }
+for ($i = 0; $i &lt; $numero_elementi; $i++) { /* istruzioni */ }
+foreach ($elenco as $elemento) { /* istruzioni */ }
+foreach ($elenco as $chiave =&gt; $valore) { /* istruzioni */ }
+
+// Funzioni
+function calcolaSomma(int $valore1, int $valore2 = 0): int {
+    return $valore1 + $valore2;
+}
+
+// Programmazione a Oggetti (Classi, Incapsulamento, Ereditarietà)
+class Cliente {
+    private string $nome;
+    public function __construct(string $nome) {
+        $this-&gt;nome = $nome;
+    }
+    public function getNome(): string {
+        return $this-&gt;nome;
+    }
+}
+class ClienteVip extends Cliente { /* metodi aggiuntivi */ }
+$cliente = new Cliente(&quot;Anna&quot;);</code></pre>
+<h3>4.3 Dati dal Client, Cookie, Sessioni, Web Storage e Token JWT</h3>
+<p>Il protocollo <strong>HTTP</strong> è senza stato (<em>stateless</em>), cioè dimentica ogni richiesta dopo aver risposto.<br>
+Usa questi strumenti per passare e conservare i dati dell&#x27;utente tra una pagina e l&#x27;altra:</p>
+<table><thead><tr><th>Strumento</th><th>Sintassi PHP oppure JavaScript</th><th>Quando usarlo</th></tr></thead><tbody>
+<tr><td><strong>Parametri <code>GET</code></strong></td><td><code>$_GET[&#x27;id_prodotto&#x27;]</code></td><td>Viaggiano nell&#x27;URL (<em>query string</em>): visibili, con limite di lunghezza, ideali per ricerche e link condivisibili</td></tr>
+<tr><td><strong>Dati <code>POST</code> e campo nascosto</strong></td><td><code>$_POST[&#x27;username&#x27;]</code>, <code>$_SERVER[&#x27;REQUEST_METHOD&#x27;] === &#x27;POST&#x27;</code>, <code>&lt;input type=&quot;hidden&quot;&gt;</code></td><td>Viaggiano nel corpo (<em>body</em>) HTTP (<code>application/x-www-form-urlencoded</code>): ideali per login, inserimenti e modifiche</td></tr>
+<tr><td><strong>Caricamento file</strong></td><td><code>$_FILES[&#x27;allegato&#x27;][&#x27;error&#x27;] === UPLOAD_ERR_OK</code>, <code>move_uploaded_file($_FILES[&#x27;allegato&#x27;][&#x27;tmp_name&#x27;], $destinazione)</code></td><td>Usa <code>POST</code> con <code>enctype=&quot;multipart/form-data&quot;</code> per immagini e file CSV</td></tr>
+<tr><td><strong>Cookie HTTP</strong></td><td><code>setcookie(&#x27;tema&#x27;, &#x27;scuro&#x27;, [&#x27;expires&#x27; =&gt; time()+3600, &#x27;httponly&#x27; =&gt; true, &#x27;secure&#x27; =&gt; true, &#x27;samesite&#x27; =&gt; &#x27;Lax&#x27;]);</code> e <code>$_COOKIE[&#x27;tema&#x27;]</code></td><td>Il browser invia l&#x27;intestazione <code>Cookie</code> in automatico a ogni richiesta (massimo circa 4 KB)</td></tr>
+<tr><td><strong>Sessioni server</strong></td><td><code>session_start(); $_SESSION[&#x27;id_cliente&#x27;] = $id; $_SESSION[&#x27;ruolo&#x27;] = &#x27;admin&#x27;;</code></td><td>I dati restano sul server; nel browser viaggia solo il cookie identificativo <code>PHPSESSID</code></td></tr>
+<tr><td><strong>Sicurezza sessione</strong></td><td><code>session_regenerate_id(true);</code> al login; <code>session_unset(); session_destroy();</code> al logout</td><td>Protegge dal furto di sessione</td></tr>
+<tr><td><strong>Web Storage (JS)</strong></td><td><code>localStorage.setItem(&#x27;chiave&#x27;, &#x27;valore&#x27;)</code> (persistente) oppure <code>sessionStorage.setItem(&#x27;chiave&#x27;, &#x27;valore&#x27;)</code> (solo scheda corrente)</td><td>Dati lato browser (circa 5 MB, restano sul client)</td></tr>
+<tr><td><strong>Token JWT</strong></td><td>Intestazione HTTP <code>Authorization: Bearer &lt;header.payload.signature&gt;</code></td><td>Autenticazione per applicazioni API REST</td></tr>
+<tr><td><strong>Redirect, Stato, Mail</strong></td><td><code>header(&#x27;Location: login.php&#x27;); exit();</code> oppure <code>http_response_code(403);</code> oppure <code>mail($a, $oggetto, $testo, $intestazioni);</code></td><td>Cambio pagina (prima di ogni stampa HTML), errori HTTP ed email</td></tr>
+</tbody></table>
+<p>Ricorda la differenza principale nel trasferimento dati tra client e server:</p>
+<ul>
+<li>Le chiamate <strong>sincrone</strong> (<code>&lt;form&gt;</code> con <code>GET</code> oppure <code>POST</code>) ricaricano l&#x27;intera pagina HTML.</li>
+<li>Le chiamate <strong>asincrone</strong> (<code>AJAX</code> / <code>fetch</code> con JSON) scambiano dati in background e aggiornano solo una parte della pagina.</li>
+</ul>
+<h3>4.4 Collegare PHP al Database: MySQLi e PDO</h3>
+<p>Usa sempre <strong>MySQLi</strong> oppure <strong>PHP Data Objects (PDO)</strong> con <strong>Prepared Statements</strong> per bloccare gli attacchi di <strong>SQL Injection</strong>.<br>
+Le vecchie funzioni <code>mysql_*</code> appartengono a PHP 5 e mancano in PHP 7 e PHP 8.</p>
+<h4>MySQLi – Stile Procedurale</h4>
+<pre><code class="lang-php">$conn = mysqli_connect($host, $utente, $password, $database);
+if (!$conn) { die(&quot;Errore connessione: &quot; . mysqli_connect_error()); }
+mysqli_set_charset($conn, &quot;utf8mb4&quot;);
+
+// Interrogazione sicura con Prepared Statement
+$stmt = mysqli_prepare($conn, &quot;SELECT id_cliente, cognome FROM Clienti WHERE citta = ?&quot;);
+mysqli_stmt_bind_param($stmt, &quot;s&quot;, $citta); // i=intero, d=decimale, s=testo, b=binario
+mysqli_stmt_execute($stmt);
+$risultato = mysqli_stmt_get_result($stmt);
+
+while ($riga = mysqli_fetch_assoc($risultato)) {
+    echo htmlspecialchars($riga[&#x27;cognome&#x27;]);
+}
+
+$ultimo_id = mysqli_insert_id($conn); // legge l&#x27;ID dopo una INSERT AUTO_INCREMENT
+mysqli_stmt_close($stmt);
+mysqli_close($conn);</code></pre>
+<p>Per una interrogazione fissa priva di input dell&#x27;utente, puoi usare <code>$risultato = mysqli_query($conn, $sql);</code>, <code>mysqli_num_rows($risultato)</code> e <code>mysqli_fetch_array($risultato, MYSQLI_ASSOC | MYSQLI_NUM)</code>.</p>
+<h4>MySQLi – Stile Orientato agli Oggetti (OO)</h4>
+<pre><code class="lang-php">$conn = new mysqli($host, $utente, $password, $database);
+if ($conn-&gt;connect_error) { die(&quot;Errore: &quot; . $conn-&gt;connect_error); }
+$conn-&gt;set_charset(&quot;utf8mb4&quot;);
+
+// Interrogazione fissa priva di input utente
+$ris0 = $conn-&gt;query(&quot;SELECT id_cliente, cognome FROM Clienti&quot;);
+$numero_righe = $ris0-&gt;num_rows;
+
+// Interrogazione sicura con Prepared Statement
+$stmt = $conn-&gt;prepare(&quot;SELECT id_prodotto, nome_prodotto FROM Prodotti WHERE id_categoria = ? AND prezzo_unitario &lt;= ?&quot;);
+$stmt-&gt;bind_param(&quot;id&quot;, $id_categoria, $prezzo_max);
+$stmt-&gt;execute();
+$risultato = $stmt-&gt;get_result();
+
+while ($riga = $risultato-&gt;fetch_assoc()) {
+    echo &quot;&lt;tr&gt;&lt;td&gt;&quot; . htmlspecialchars($riga[&#x27;nome_prodotto&#x27;]) . &quot;&lt;/td&gt;&lt;/tr&gt;&quot;;
+}
+$ultimo_id = $conn-&gt;insert_id;
+
+// Transazione in MySQLi OO
+$conn-&gt;begin_transaction();
+try {
+    // esegui qui le query
+    $conn-&gt;commit();
+} catch (Exception $errore) {
+    $conn-&gt;rollback();
+}
+$conn-&gt;close();</code></pre>
+<h4>PHP Data Objects (PDO – compatibile con più DBMS)</h4>
+<pre><code class="lang-php">$pdo = new PDO(&quot;mysql:host=$host;dbname=$database;charset=utf8mb4&quot;, $utente, $password, [
+    PDO::ATTR_ERRMODE =&gt; PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE =&gt; PDO::FETCH_ASSOC
+]);
+
+$stmt = $pdo-&gt;prepare(&quot;SELECT id_cliente, cognome FROM Clienti WHERE citta = :citta&quot;);
+$stmt-&gt;execute([&#x27;:citta&#x27; =&gt; $citta]);
+$righe = $stmt-&gt;fetchAll(); // oppure while ($riga = $stmt-&gt;fetch()) { ... }
+
+$ultimo_id = $pdo-&gt;lastInsertId();
+
+// Transazione in PDO
+$pdo-&gt;beginTransaction();
+try {
+    // esegui qui le query
+    $pdo-&gt;commit();
+} catch (Exception $errore) {
+    $pdo-&gt;rollBack();
+}</code></pre>
+<h3>4.5 Sicurezza Web, Autenticazione e Autenticazione a 2 Fattori (2FA)</h3>
+<p>Applica sempre queste 4 difese fondamentali:</p>
+<ul>
+<li>Usa <strong>HTTPS (TLS)</strong> per cifrare credenziali e dati durante la trasmissione.</li>
+<li>Usa <strong>Prepared Statements</strong> per bloccare la <strong>SQL Injection</strong>.</li>
+<li>Usa <code>htmlspecialchars()</code> per bloccare il <strong>Cross-Site Scripting (XSS)</strong>.</li>
+<li>Usa il <strong>controllo accessi basato sui ruoli (RBAC)</strong> e registra le modifiche importanti in una <strong>tabella</strong> di log.</li>
+</ul>
+<pre><code class="lang-php">// Registrazione: trasforma la password in un hash sicuro
+$password_hash = password_hash($password_chiaro, PASSWORD_DEFAULT);
+
+// Login: verifica la password inserita
+if (password_verify($password_inserita, $riga[&#x27;password_hash&#x27;])) {
+    session_regenerate_id(true);
+    $_SESSION[&#x27;id_cliente&#x27;] = $riga[&#x27;id_cliente&#x27;];
+    $_SESSION[&#x27;ruolo&#x27;] = $riga[&#x27;ruolo&#x27;];
+}
+
+// Protezione di una pagina riservata all&#x27;amministratore
+session_start();
+if (!isset($_SESSION[&#x27;id_cliente&#x27;]) || $_SESSION[&#x27;ruolo&#x27;] !== &#x27;admin&#x27;) {
+    header(&#x27;Location: login.php&#x27;);
+    exit();
+}</code></pre>
+<h4>Autenticazione a 2 Fattori (2FA)</h4>
+<p>Aggiungi queste <strong>colonne</strong> alla <strong>tabella</strong> <code>Utenti</code>: <code>twofa_enabled BOOLEAN DEFAULT 0</code>, <code>twofa_secret VARCHAR(64)</code>, <code>otp_hash VARCHAR(255)</code> e <code>otp_scadenza DATETIME</code>.<br>
+Segui questi 3 passi lato server:</p>
+<ul>
+<li>Verifica username e password, poi salva uno stato temporaneo in <code>$_SESSION[&#x27;attesa_2fa&#x27;]</code>.</li>
+<li>Genera un codice monouso <strong>One-Time Password (OTP)</strong> con <code>random_int(100000, 999999)</code> e scadenza (salvato come hash nel <strong>database</strong>), oppure verifica un codice <strong>Time-based OTP (TOTP)</strong> generato da un&#x27;app Authenticator.</li>
+<li>Dopo la verifica corretta, invalida subito il codice <strong>OTP</strong> nel <strong>database</strong>, rimuovi <code>$_SESSION[&#x27;attesa_2fa&#x27;]</code>, esegui <code>session_regenerate_id(true)</code> e attiva la sessione definitiva.</li>
+</ul>
+<h3>4.6 Scambio Dati: JSON, XML, REST e Chiamate Asincrone (Fetch)</h3>
+<h4>JavaScript Object Notation (JSON) ed Endpoint PHP</h4>
+<pre><code class="lang-json">{&quot;id_prodotto&quot;: 42, &quot;nome_prodotto&quot;: &quot;Mouse wireless&quot;, &quot;prezzi&quot;: [19.90, 24.90]}</code></pre>
+<pre><code class="lang-php">header(&#x27;Content-Type: application/json; charset=utf-8&#x27;);
+echo json_encode($dati); // trasforma un array PHP in testo JSON
+
+// Legge dati JSON ricevuti dal client (per esempio in una chiamata POST oppure PUT)
+$input = json_decode(file_get_contents(&#x27;php://input&#x27;), true);</code></pre>
+<p>Nelle interfacce <strong>REST</strong> ogni verbo <strong>HTTP</strong> svolge 1 compito preciso: <code>GET</code> legge, <code>POST</code> crea, <code>PUT</code> oppure <code>PATCH</code> aggiorna e <code>DELETE</code> elimina.</p>
+<h4>Chiamata asincrona dal browser (<code>fetch</code>) e aggiornamento in tempo reale</h4>
+<pre><code class="lang-javascript">// Lettura GET in formato JSON
+fetch(&#x27;api_ordini.php?citta=Catania&#x27;)
+  .then(risposta =&gt; risposta.json())
+  .then(dati =&gt; { /* aggiorna la pagina con i dati JSON */ });
+
+// Lettura GET in formato HTML e aggiornamento diretto del DOM
+fetch(&#x27;tabella_ordini.php?citta=Catania&#x27;)
+  .then(risposta =&gt; risposta.text())
+  .then(html =&gt; { document.getElementById(&#x27;risultati&#x27;).innerHTML = html; });
+
+// Invio POST in formato JSON (JSON.stringify trasforma un oggetto in testo; JSON.parse fa il contrario)
+fetch(&#x27;api_ordini.php&#x27;, {
+  method: &#x27;POST&#x27;,
+  headers: { &#x27;Content-Type&#x27;: &#x27;application/json&#x27; },
+  body: JSON.stringify({ id_prodotto: 42, quantita: 2 })
+}).then(risposta =&gt; risposta.json()).then(dati =&gt; { /* gestisci la risposta */ });
+
+// Aggiornamento periodico ogni 5 secondi; alternative in tempo reale: WebSocket oppure Server-Sent Events (SSE)
+setInterval(() =&gt; fetch(&#x27;stato_live.php&#x27;).then(r =&gt; r.json()).then(aggiornaVista), 5000);</code></pre>
+<h4>eXtensible Markup Language (XML)</h4>
+<pre><code class="lang-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;catalogo&gt;
+  &lt;prodotto id=&quot;42&quot;&gt;
+    &lt;nome&gt;Mouse wireless&lt;/nome&gt;
+  &lt;/prodotto&gt;
+&lt;/catalogo&gt;</code></pre>
+<p>Scegli <strong>JSON</strong> quando vuoi file leggeri e veloci per JavaScript e API REST (<code>application/json</code>).<br>
+Scegli <strong>XML</strong> quando hai bisogno di schemi di validazione rigorosi (XSD oppure DTD), attributi nei tag e trasformazioni XSLT (<code>application/xml</code>).</p>
+<hr>
+<h2>5. Architettura Hardware e Software, Automazione e Componenti Client</h2>
+<h3>5.1 Architettura Web a 3 Livelli e Risorse Hardware e Software</h3>
+<p>Un&#x27;applicazione Web moderna usa una <strong>architettura a 3 livelli</strong>:</p>
+<ul>
+<li><strong>Livello presentazione (Client):</strong> il browser mostra le pagine HTML5, CSS3 e JavaScript.</li>
+<li><strong>Livello applicativo (Server Web):</strong> esegue il codice PHP, controlla i permessi per ruolo (<strong>RBAC</strong>) e separa le pagine pubbliche dalle aree riservate.</li>
+<li><strong>Livello dati (Server Database):</strong> memorizza e protegge le tabelle con il <strong>DBMS</strong>.</li>
+</ul>
+<p>Quando descrivi le <strong>risorse tecnologiche</strong> del progetto, elenca sempre 2 parti:</p>
+<ul>
+<li><strong>Risorse hardware:</strong> server con processore multi-core, memoria RAM adeguata per server Web e database, dischi veloci SSD oppure NVMe in configurazione <strong>RAID</strong> per la ridondanza, archiviazione separata (Object Storage) per foto e video, gruppo di continuità (<strong>UPS</strong>) e backup automatici giornalieri.</li>
+<li><strong>Risorse software:</strong> sistema operativo Linux, server Web Apache oppure Nginx, interprete <strong>PHP 8+</strong>, database <strong>MySQL 8+</strong> (stack <strong>LAMP</strong> oppure <strong>LEMP</strong>), certificato <strong>HTTPS (TLS 1.3)</strong> e formato CSV oppure JSON per esportare i dati.</li>
+</ul>
+<h3>5.2 Relazione Tecnica per il Committente e Fruizione Mobile</h3>
+<p>Quando scrivi una <strong>relazione tecnica</strong> per il committente, organizza il documento in 6 punti ordinati:</p>
+<ul>
+<li>Obiettivi del progetto e profili degli utenti.</li>
+<li>Architettura del sistema e risorse hardware e software scelte.</li>
+<li>Struttura del database e delle pagine Web principali.</li>
+<li>Interfacce <strong>API REST</strong> ed eventuali servizi esterni (pagamenti tramite <strong>Payment Gateway</strong> oppure accesso con <strong>OAuth 2.0 / OpenID Connect</strong>).</li>
+<li>Sicurezza, privacy e piano di backup.</li>
+<li>Piano di manutenzione e scalabilità (per esempio passaggio al cloud).</li>
+</ul>
+<p>Per i dispositivi mobili puoi confrontare 3 soluzioni:</p>
+<ul>
+<li><strong>Web App responsive:</strong> 1 solo sito adattivo con CSS3, accessibile da qualsiasi browser senza installazione.</li>
+<li><strong>Progressive Web App (PWA) oppure App ibrida:</strong> usa tecnologie Web con accesso a funzioni del dispositivo.</li>
+<li><strong>App nativa:</strong> sviluppata separatamente per Android e iOS, offre prestazioni massime ma costi più alti.</li>
+</ul>
+<h3>5.3 Automazione Periodica (<code>cron</code>) e Invio Email (SMTP)</h3>
+<p>Usa un&#x27;attività pianificata (<strong>cron</strong> su Linux oppure <strong>Utilità di pianificazione</strong> su Windows) per eseguire script PHP in automatico a orari fissi (per esempio ogni giorno alle ore 02:00).<br>
+Questo approccio serve per 3 compiti ricorrenti:</p>
+<ul>
+<li>Inviare newsletter, promemoria oppure report periodici agli utenti.</li>
+<li>Interrogare ogni giorno API REST esterne tramite <strong>PHP cURL</strong> per salvare serie storiche nel database.</li>
+<li>Eliminare dati temporanei scaduti (per esempio codici OTP scaduti).</li>
+</ul>
+<p>Per inviare email affidabili in produzione, usa un server <strong>SMTP</strong> autenticato con cifratura TLS (per esempio tramite la libreria <strong>PHPMailer</strong>) invece della funzione base <code>mail()</code>.</p>
+<h3>5.4 Mappe Interattive, Grafici Client-Side e Aggiornamento Live</h3>
+<ul>
+<li><strong>Mappa vettoriale SVG cliccabile:</strong> assegna un attributo <code>data-regione</code> a ogni <code>&lt;path&gt;</code> dell&#x27;immagine <code>&lt;svg&gt;</code>. Al clic, JavaScript legge <code>data-regione</code>, chiama <code>fetch(&#x27;apiari.php?regione=...&#x27;)</code> e aggiorna un <code>&lt;div id=&quot;risultati&quot;&gt;</code>.</li>
+<li><strong>Mappe geografiche con coordinate:</strong> salva latitudine e longitudine in colonne <code>DECIMAL(9,6)</code>. Usa una libreria come <strong>Leaflet.js</strong> con <strong>OpenStreetMap</strong> (oppure Google Maps) per mostrare i marker letti in formato <strong>JSON</strong> oppure <strong>GeoJSON</strong>. Puoi leggere la posizione dell&#x27;utente nel browser con <code>navigator.geolocation</code>.</li>
+<li><strong>Grafici statistici nel browser:</strong> inserisci un elemento <code>&lt;canvas id=&quot;grafico&quot;&gt;&lt;/canvas&gt;</code> nella pagina HTML e usa una libreria come <strong>Chart.js</strong> alimentata dai dati JSON restituiti da uno script PHP.</li>
+<li><strong>Dati in tempo reale e sicurezza API:</strong> proteggi gli endpoint REST di invio dati da sistemi esterni (per esempio moduli AI) con una chiave <strong>API Key</strong> (<code>X-API-Key</code>) oppure un token <strong>JWT</strong> (<code>Authorization: Bearer</code>). Per aggiornare una pagina live scegli tra <strong>polling periodico</strong> (<code>setInterval</code> + <code>fetch</code>), <strong>Server-Sent Events (SSE)</strong> (solo dal server al client) oppure <strong>WebSocket</strong> (comunicazione bidirezionale continua).</li>
+</ul>
+</body>
+</html>
