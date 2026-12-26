@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guida alla Prima Parte – Seconda Prova di Informatica (Esame di Stato 2026)</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a1a;
+      --accent: #0f4c81;
+      --accent-soft: #eef4fa;
+      --muted: #f4f6f9;
+      --border: #cfd8e3;
+      --code-bg: #f6f8fa;
+    }
+    * {
+      box-sizing: border-box;
+      hyphens: none;
+      -webkit-hyphens: none;
+      -ms-hyphens: none;
+    }
+    body {
+      font-family: Verdana, Arial, Calibri, Tahoma, "Open Sans", sans-serif;
+      font-size: 16pt;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+      text-align: left;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 28px;
+    }
+    nav.top-nav {
+      background: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      font-size: 14pt;
+    }
+    nav.top-nav a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    nav.top-nav a:hover {
+      text-decoration: underline;
+    }
+    h1 {
+      font-size: 24pt;
+      line-height: 1.3;
+      color: var(--accent);
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 10px;
+      margin-top: 0;
+    }
+    h2 {
+      font-size: 20pt;
+      line-height: 1.35;
+      color: var(--accent);
+      margin-top: 40px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+    }
+    h3 {
+      font-size: 17pt;
+      line-height: 1.4;
+      color: #163a5f;
+      margin-top: 28px;
+    }
+    h4 {
+      font-size: 16pt;
+      line-height: 1.4;
+      color: #222222;
+      margin-top: 22px;
+      margin-bottom: 8px;
+    }
+    p, li {
+      text-align: left;
+      margin-top: 0;
+      margin-bottom: 14px;
+    }
+    ul, ol {
+      padding-left: 28px;
+      margin-top: 8px;
+      margin-bottom: 16px;
+    }
+    li.sub-item {
+      margin-left: 24px;
+      list-style-type: circle;
+    }
+    li.check-item {
+      list-style-type: none;
+      margin-left: -20px;
+    }
+    .checkbox {
+      color: var(--accent);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+    a {
+      color: var(--accent);
+    }
+    strong {
+      font-weight: 700;
+      color: #000000;
+    }
+    blockquote {
+      background: var(--accent-soft);
+      border-left: 5px solid var(--accent);
+      margin: 18px 0 22px 0;
+      padding: 14px 18px;
+      border-radius: 4px;
+    }
+    blockquote p:last-child {
+      margin-bottom: 0;
+    }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 14pt;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid #e1e6ec;
+    }
+    pre {
+      background: var(--code-bg);
+      border-left: 5px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 18px;
+      overflow-x: auto;
+      margin: 16px 0 22px 0;
+      border-radius: 4px;
+    }
+    pre code {
+      font-size: 13pt;
+      line-height: 1.5;
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0 24px 0;
+      text-align: left;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      background: var(--muted);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    hr {
+      border: none;
+      border-top: 2px solid var(--border);
+      margin: 28px 0;
+    }
+    @media print {
+      nav.top-nav {
+        display: none;
+      }
+      body {
+        font-size: 13.5pt;
+        line-height: 1.55;
+        max-width: none;
+        padding: 0;
+      }
+      pre, table, blockquote {
+        page-break-inside: avoid;
+      }
+      .page-break-before {
+        page-break-before: always;
+      }
+    }
+  </style>
+</head>
+<body>
+<nav class="top-nav" aria-label="Navigazione progetto">
+  <strong>Esame di Stato Informatica (ITIA):</strong>
+  <a href="index.html">Manuale Tecnico (Sintassi e Riferimenti)</a> &nbsp;|&nbsp;
+  <strong>Guida Operativa Prima Parte</strong> &nbsp;|&nbsp;
+  <a href="#8-sintesi-finale-per-ripasso-e-consultazione-rapida">Vai subito alla Sintesi Finale</a>
+</nav>
+<h1 id="guida-alla-prima-parte--seconda-prova-di-informatica-esame-di-stato">Guida alla Prima Parte – Seconda Prova di Informatica (Esame di Stato)</h1>
+<p><strong>Autori:</strong> Gemini e prof. Marco Rosario Cristaldi (Edizione 2026)<br>
+<strong>Destinatari:</strong> Studenti di classe 5ª – Istituto Tecnico, indirizzo <em>Informatica e Telecomunicazioni</em>, articolazione <em>Informatica</em> (<code>ITIA</code>)<br>
+<strong>Abbinamento consigliato:</strong> <a href="Manuale_tecnico_Informatica_Riferimenti_2026.html">Manuale Tecnico di Informatica – Riferimenti 2026</a> (per consultare rapidamente sintassi e comandi)</p>
+<p>Questa guida ti spiega <strong>cosa scrivere</strong> e <strong>come scrivere bene</strong> ogni punto della <strong>Prima Parte obbligatoria</strong> della Seconda Prova scritta di <strong>Informatica</strong>.<br>
+Non è una semplice lista di comandi: ti accompagna passo dopo passo <strong>dal foglio bianco fino alla consegna</strong>, usando un <strong>unico caso d&#x27;esame reale</strong> come filo rosso dall&#x27;inizio alla fine.<br>
+Nell&#x27;ultimo capitolo trovi una <strong>Sintesi Finale</strong> compatta, pensata per ripassare velocemente nei giorni prima della prova.</p>
+<hr>
+<h2 id="indice-dei-contenuti">Indice dei contenuti</h2>
+<ul>
+<li><a href="#0-capire-la-prova-prima-di-scrivere-regole-voti-e-gestione-delle-6-ore">0. Capire la prova prima di scrivere: regole, voti e gestione delle 6 ore</a></li>
+<li><a href="#1-punto-1--analisi-della-realtà-ipotesi-aggiuntive-e-schema-concettuale-e-r">1. Punto 1 – Analisi della realtà, ipotesi aggiuntive e Schema Concettuale (E-R)</a></li>
+<li><a href="#2-punto-2--schema-logico-relazionale-e-controllo-in-3ª-forma-normale-3fn">2. Punto 2 – Schema Logico Relazionale e controllo in 3ª Forma Normale (3FN)</a></li>
+<li><a href="#3-punto-3--definizione-sql-ddl-di-un-sottoinsieme-di-tabelle">3. Punto 3 – Definizione SQL (DDL) di un sottoinsieme di tabelle</a></li>
+<li><a href="#4-punto-4--interrogazioni-sql-select">4. Punto 4 – Interrogazioni SQL (<code>SELECT</code>)</a></li>
+<li><a href="#5-punto-5--progetto-di-massima-dellapplicazione-web-e-risorse-hwsw">5. Punto 5 – Progetto di massima dell&#x27;applicazione Web e Risorse HW/SW</a></li>
+<li><a href="#6-punto-6--codice-significativo-html5-senza-css--php-8-con-database">6. Punto 6 – Codice significativo (HTML5 senza CSS + PHP 8+ con database)</a></li>
+<li><a href="#7-il-filo-rosso-della-coerenza-revisione-finale-in-10-minuti">7. Il Filo Rosso della Coerenza: revisione finale in 10 minuti</a></li>
+<li><a href="#8-sintesi-finale-per-ripasso-e-consultazione-rapida">8. Sintesi Finale per Ripasso e Consultazione Rapida</a></li>
+</ul>
+<hr>
+<h2 id="0-capire-la-prova-prima-di-scrivere-regole-voti-e-gestione-delle-6-ore">0. Capire la prova prima di scrivere: regole, voti e gestione delle 6 ore</h2>
+<h3 id="01-comè-fatta-la-seconda-prova-di-informatica">0.1 Com&#x27;è fatta la Seconda Prova di Informatica</h3>
+<p>Secondo il <strong>Quadro di Riferimento ministeriale (D.M. 769/2018)</strong>, la Seconda Prova scritta dura <strong>6 ore</strong> ed è divisa in <strong>2 parti</strong>:</p>
+<ul>
+<li><strong>Prima Parte (obbligatoria):</strong> presenta un <strong>caso professionale reale</strong> (una scuola, un&#x27;azienda, un&#x27;associazione, una startup) che ha bisogno di un database e di un&#x27;applicazione Web. Tutti gli studenti devono svolgerla per intero.</li>
+<li><strong>Seconda Parte (a scelta):</strong> propone <strong>4 quesiti</strong> di approfondimento (di solito 2 estensioni del caso e 2 domande teorico-pratiche su SQL, normalizzazione, concorrenza o sicurezza). Devi sceglierne e svolgerne <strong>solo 2</strong>.</li>
+</ul>
+<blockquote>
+<p><strong>Regola fondamentale:</strong> la Prima Parte è la spina dorsale del tuo elaborato. Anche i quesiti pratici della Seconda Parte si basano quasi sempre sulle tabelle che hai progettato nella Prima Parte. Se imposti bene la Prima Parte, lavori in discesa per tutto il resto della prova.</p>
+</blockquote>
+<h3 id="02-come-ti-valuta-la-commissione-griglia-nazionale-mim--20-punti">0.2 Come ti valuta la commissione (Griglia nazionale MIM – 20 punti)</h3>
+<p>La prova vale al massimo <strong>20 punti</strong>. La commissione valuta il tuo compito usando i <strong>4 indicatori ufficiali del Ministero (D.M. 769/2018)</strong>:</p>
+<table><thead><tr>
+<th>Indicatore ufficiale MIM</th>
+<th style="text-align: center;">Punti max</th>
+<th>Cosa guarda il commissario</th>
+<th>Come guadagni tutti i punti</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>1. Padronanza delle conoscenze disciplinari</strong></td>
+<td style="text-align: center;"><strong>4</strong></td>
+<td>Conosci regole E-R, normalizzazione, SQL, architettura Web e sicurezza?</td>
+<td>Usa notazioni corrette, tipi di dato adeguati, vincoli SQL reali (<code>FK</code>, <code>CHECK</code>, <code>UNIQUE</code>) e <em>prepared statements</em>.</td>
+</tr>
+<tr>
+<td><strong>2. Padronanza delle competenze tecnico-professionali</strong></td>
+<td style="text-align: center;"><strong>6</strong></td>
+<td>Sai analizzare il problema e fare scelte progettuali sensate?</td>
+<td>Scrivi <strong>ipotesi aggiuntive</strong> intelligenti, scegli bene le tabelle e spiega <strong>perché</strong> prendi ogni decisione tecnica.</td>
+</tr>
+<tr>
+<td><strong>3. Completezza, coerenza e correttezza degli elaborati</strong></td>
+<td style="text-align: center;"><strong>6</strong></td>
+<td>Hai risposto a tutti i 6 punti senza contraddizioni tra una sezione e l&#x27;altra?</td>
+<td>Controlla che nomi di tabelle, colonne, chiavi, query e codice PHP coincidano al 100%.</td>
+</tr>
+<tr>
+<td><strong>4. Capacità di argomentare, collegare e sintetizzare</strong></td>
+<td style="text-align: center;"><strong>4</strong></td>
+<td>Ti esprimi in modo chiaro, ordinato e con lessico tecnico preciso?</td>
+<td>Usa titoli numerati, elenchi puntati, legende, brevi commenti tecnici e frasi corte e chiare.</td>
+</tr>
+</tbody></table>
+<p><strong>Nota importante:</strong> un codice scritto benissimo ma <strong>senza spiegazioni</strong> perde punti sugli Indicatori 2 e 4. Al contrario, scrivere 2 righe chiare per motivare ogni scelta importante fa salire subito il punteggio.</p>
+<h3 id="03-come-gestire-le-6-ore-senza-andare-in-affanno">0.3 Come gestire le 6 ore senza andare in affanno</h3>
+<p>Sei ore sembrano tante, ma se inizi a scrivere subito senza un piano rischi di arrivare di corsa al codice o alla Seconda Parte. Usa questo <strong>budget del tempo</strong> come guida:</p>
+<table><thead><tr>
+<th>Fase della prova</th>
+<th style="text-align: center;">Tempo consigliato</th>
+<th>Obiettivo concreto</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Lettura attiva e mappa in brutta</strong></td>
+<td style="text-align: center;"><strong>20 min</strong></td>
+<td>Leggi tutta la traccia 2 volte (anche la Seconda Parte!). Sottolinea entità, verbi, vincoli e ruoli.</td>
+</tr>
+<tr>
+<td><strong>Punto 1 – Analisi, Ipotesi ed E-R</strong></td>
+<td style="text-align: center;"><strong>45 min</strong></td>
+<td>Scrivi ipotesi chiare e disegna un E-R pulito, già pronto per la traduzione.</td>
+</tr>
+<tr>
+<td><strong>Punto 2 – Schema Logico + 3FN</strong></td>
+<td style="text-align: center;"><strong>25 min</strong></td>
+<td>Traduci ogni entità e associazione, controlla PK/FK e verifica la 3FN.</td>
+</tr>
+<tr>
+<td><strong>Punto 3 – DDL SQL (sottoinsieme)</strong></td>
+<td style="text-align: center;"><strong>25 min</strong></td>
+<td>Scrivi <code>CREATE TABLE</code> per 3–4 tabelle collegate con vincoli ricchi e corretti.</td>
+</tr>
+<tr>
+<td><strong>Punto 4 – Interrogazioni SQL</strong></td>
+<td style="text-align: center;"><strong>45 min</strong></td>
+<td>Scrivi le 3–4 query richieste, verificando <code>JOIN</code>, <code>LEFT JOIN</code>, date, <code>GROUP BY</code> e massimi.</td>
+</tr>
+<tr>
+<td><strong>Punto 5 – Progetto Web + HW/SW</strong></td>
+<td style="text-align: center;"><strong>35 min</strong></td>
+<td>Architettura 3-tier, ruoli, mappa pagine, sicurezza e risorse hardware/software.</td>
+</tr>
+<tr>
+<td><strong>Punto 6 – Codice HTML5 + PHP</strong></td>
+<td style="text-align: center;"><strong>45 min</strong></td>
+<td>Scrivi HTML5 semantico (<strong>senza CSS</strong>) + PHP sicuro con PDO/MySQLi coerente col DB.</td>
+</tr>
+<tr>
+<td><strong>Seconda Parte (2 quesiti su 4)</strong></td>
+<td style="text-align: center;"><strong>1h 30 min</strong></td>
+<td>Circa 45 minuti per ciascuno dei 2 quesiti scelti.</td>
+</tr>
+<tr>
+<td><strong>Revisione &quot;Filo Rosso&quot; e bella copia</strong></td>
+<td style="text-align: center;"><strong>30 min</strong></td>
+<td>Controllo incrociato di nomi, chiavi, parentesi, punti e virgola e ordine del foglio.</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Trucco dei primi 20 minuti:</strong> leggi <strong>subito</strong> anche i 4 quesiti della Seconda Parte prima di disegnare l&#x27;E-R. A volte un quesito della Seconda Parte chiede di aggiungere una funzione (per esempio lo storico delle modifiche o i feedback): saperlo prima ti aiuta a scegliere i 2 quesiti più adatti a te e a evitare scelte scomode nella Prima Parte.</p>
+</blockquote>
+<h3 id="04-il-nostro-filo-rosso-esame-di-stato-2025--ordinaria-a038">0.4 Il nostro Filo Rosso: Esame di Stato 2025 – Ordinaria (<code>A038</code>)</h3>
+<p>Per mostrarti in concreto <strong>come si applica ogni regola</strong>, useremo lungo tutta la guida una traccia ufficiale recente del Ministero: la **Sessione Ordinaria 2025 (<code>A038</code>) – Piattaforma Web di <em>Labeling</em> contro le *Fake News***.</p>
+<p>Ecco in sintesi i requisiti del caso professionale:</p>
+<ul>
+<li>Una società informatica sviluppa una piattaforma Web per creare un <strong>training dataset</strong> (archivio di notizie etichettate per addestrare un sistema di Intelligenza Artificiale contro le <em>fake news</em>).</li>
+<li>Ogni <strong>news</strong> proviene da una <strong>fonte</strong>, descritta da una <strong>tipologia</strong> (blog, social media, giornale online, streaming, ecc.) e da un <strong>nome o dominio</strong> (es. <em>New York Times</em>, <em>Instagram</em>, <em>YouTube</em>).</li>
+<li>Ogni <strong>news</strong> ha: <code>URL</code>, <code>data di pubblicazione</code>, eventuale <code>titolo</code>, <code>autore</code> (se disponibile) e <code>contenuto testuale</code>. Alla stessa news possono essere collegati più <strong>contenuti multimediali</strong> (audio, video, immagini) e più <strong>commenti</strong>.</li>
+<li>Ogni <strong>news</strong> viene classificata con due etichette:</li>
+<li class="sub-item"><strong><code>Topic</code></strong> (argomento: Economia, Politica, Medicina e Salute, Cultura, Cronaca, Scienza e Tecnologia, Sport, ecc.);</li>
+<li class="sub-item"><strong><code>Result</code></strong>: <code>&quot;Fake&quot;</code>, <code>&quot;Vera&quot;</code>, <code>&quot;Dubbia&quot;</code>. Se il risultato è <code>&quot;Fake&quot;</code>, bisogna indicare anche una delle <strong>7 motivazioni</strong> ufficiali (<em>contenuto fabbricato</em>, <em>contenuto manipolato</em>, <em>contenuto diffuso da impostori</em>, <em>falso contesto</em>, <em>contenuto ingannevole</em>, <em>falsa connessione</em>, <em>satira o parodia</em>) più una <strong>nota</strong> di supporto.</li>
+<li>Il lavoro avviene in <strong>2 fasi</strong>:</li>
+</ul>
+<ol>
+<li>Gli <strong>esperti junior</strong> fanno una <strong>etichettatura provvisoria</strong>.</li>
+<li>Gli <strong>esperti senior</strong> fanno la <strong>validazione finale</strong>, confermando o correggendo quanto inserito dai junior.<br>Quindi ogni news può trovarsi in 3 stati: <em>non ancora etichettata</em>, <em>etichettatura provvisoria</em>, <em>etichettatura validata</em>.</li>
+</ol>
+<p><strong>Le 6 richieste ufficiali della Prima Parte (che risolveremo una per una):</strong></p>
+<ol>
+<li>Analisi della realtà di riferimento e <strong>schema concettuale (E-R)</strong>.</li>
+<li><strong>Schema logico</strong> relazionale.</li>
+<li>Definizione <strong>SQL (DDL)</strong> di un sottoinsieme delle relazioni con vincoli di integrità referenziale e/o di dominio.</li>
+<li><strong>4 interrogazioni SQL</strong> (<code>4a</code>, <code>4b</code>, <code>4c</code>, <code>4d</code>).</li>
+<li><strong>Progetto di massima</strong> della struttura dell&#x27;applicazione Web, indicando <strong>risorse tecnologiche hardware e software</strong> idonee.</li>
+<li><strong>Sviluppo di una parte significativa dell&#x27;applicazione</strong> (lato client e lato server) con interazione verso il database.</li>
+</ol>
+<hr>
+<h2 id="1-punto-1--analisi-della-realtà-ipotesi-aggiuntive-e-schema-concettuale-e-r">1. Punto 1 – Analisi della realtà, ipotesi aggiuntive e Schema Concettuale (E-R)</h2>
+<h3 id="11-perché-questo-punto-decide-metà-del-voto">1.1 Perché questo punto decide metà del voto</h3>
+<p>Lo schema concettuale è le fondamenta della casa. Se qui dimentichi un&#x27;entità o sbagli una cardinalità, poi dovrai correggere lo schema logico, le <code>CREATE TABLE</code>, le query e il codice PHP. Dedicargli <strong>45 minuti fatti bene</strong> ti fa risparmiare molto tempo dopo.</p>
+<h3 id="12-metodo-passo-dopo-passo-4-passaggi">1.2 Metodo passo dopo passo (4 passaggi)</h3>
+<h4 id="passo-1--lettura-attiva-della-traccia-sul-foglio-della-prova">Passo 1 – Lettura attiva della traccia (sul foglio della prova)</h4>
+<p>Mentre leggi il testo, evidenzia o annota 4 categorie di elementi:</p>
+<ul>
+<li><strong>Sostantivi principali</strong> → candidati a diventare <strong>Entità</strong> (es. <em>News</em>, <em>Fonte</em>, <em>Esperto</em>, <em>Topic</em>, <em>Commento</em>).</li>
+<li><strong>Proprietà dei sostantivi</strong> → candidati a diventare <strong>Attributi</strong> (es. <em>URL</em>, <em>data di pubblicazione</em>, <em>titolo</em>). Fai attenzione alle parole <em>&quot;eventuale&quot;</em> o <em>&quot;se disponibile&quot;</em>: indicano attributi <strong>facoltativi</strong> (<code>NULL</code>).</li>
+<li><strong>Verbi e relazioni</strong> → candidati a diventare <strong>Associazioni</strong> (es. <em>proviene da</em>, <em>classifica</em>, <em>contiene</em>).</li>
+<li><strong>Parole quantitative e regole</strong> → indicano <strong>cardinalità e vincoli</strong> (<em>&quot;ogni&quot;</em>, <em>&quot;almeno uno&quot;</em>, <em>&quot;uno o più&quot;</em>, <em>&quot;al massimo 3&quot;</em>, <em>&quot;se Fake allora...&quot;</em>, <em>&quot;entro la scadenza&quot;</em>).</li>
+</ul>
+<h4 id="passo-2--scrivere-lanalisi-e-le-ipotesi-aggiuntive">Passo 2 – Scrivere l&#x27;Analisi e le Ipotesi Aggiuntive</h4>
+<p>La traccia lascia sempre alcuni dettagli aperti di proposito, proprio per vedere come ragioni (Indicatore 2). Prima del diagramma, scrivi un breve elenco puntato con:</p>
+<ol>
+<li><strong>Obiettivo del sistema e attori coinvolti</strong> (2–3 righe di sintesi).</li>
+<li><strong>Ipotesi aggiuntive motivate</strong> (5–7 punti concreti):<br>- <strong>Identificatori (chiavi):</strong> scegli chiavi surrogate intere (<code>id_...</code>) quando i dati naturali possono cambiare, ripetersi o essere lunghi (es. URL o nomi di persone).<br>- <strong>Dati opzionali o con formato particolare:</strong> chiarisci cosa può essere <code>NULL</code> e come memorizzi file/immagini (sempre <strong>percorso o URL sul server/storage</strong>, mai il file binario dentro il DB, salvo richiesta esplicita — vedi Manuale <code>§1.5</code>).<br>- <strong>Gestione del flusso e degli stati:</strong> spiega come gestisci le fasi temporali o gli stati del processo.<br>- <strong>Utenti e ruoli:</strong> chiarisci se un utente accede con <code>username</code>/<code>email</code> e <code>password_hash</code> e come distingui i ruoli (es. <code>junior</code>, <code>senior</code>, <code>admin</code>).<br>- <strong>Regole di dominio ambigue:</strong> per esempio, una news può avere 1 solo <code>Topic</code> principale o più <code>Topic</code>? Dichiaralo esplicitamente!</li>
+</ol>
+<h4 id="passo-3--disegnare-lo-schema-e-r-in-modo-chiaro-e-leggibile">Passo 3 – Disegnare lo Schema E-R in modo chiaro e leggibile</h4>
+<p>Segui la metodologia standard (Atzeni–Ceri–Paraboschi–Torlone, <em>Basi di dati</em>; vedi Manuale <code>§1.1</code>):</p>
+<ul>
+<li>Usa simboli ordinati: <strong>rettangoli</strong> per le entità, <strong>rombi</strong> per le associazioni, <strong>ovali</strong> (o elenco accanto al rettangolo se gli attributi sono tanti, purché leggibile) per gli attributi, <strong>pallino pieno</strong> (o sottolineatura) per l&#x27;identificatore principale.</li>
+<li>Scrivi <strong>sempre la coppia <code>(min, max)</code> su entrambi i lati di ogni associazione</strong> (<code>(0,1)</code>, <code>(1,1)</code>, <code>(0,N)</code>, <code>(1,N)</code>). Non scrivere solo <code>1:N</code> generico senza i minimi!</li>
+<li>Verifica sempre i <strong>3 casi delicati</strong>:</li>
+<li class="sub-item"><strong>Attributo multivalore</strong> (es. <em>&quot;più contenuti multimediali&quot;</em>, <em>&quot;fino a 3 immagini&quot;</em>): non metterlo dentro l&#x27;entità, trasformalo subito in un&#x27;entità collegata <code>1:N</code>.</li>
+<li class="sub-item"><strong>Associazione <code>N:M</code> con attributi</strong> (es. <em>studente svolge gioco con punteggio</em>, <em>esperto etichetta news con data e risultato</em>): scrivi gli attributi sull&#x27;associazione (o promuovila direttamente a entità associativa se partecipa ad altre associazioni).</li>
+<li class="sub-item"><strong>Gerarchia ISA</strong> (es. <em>Utente</em> → <em>Junior</em> / <em>Senior</em>): se i due ruoli hanno gli stessi attributi, evita la gerarchia e usa un semplice attributo <code>ruolo</code> (spiegando perché!).</li>
+</ul>
+<h4 id="passo-4--breve-nota-di-ristrutturazione-34-righe">Passo 4 – Breve nota di ristrutturazione (3–4 righe)</h4>
+<p>Prima di passare al Punto 2, scrivi poche righe per dichiarare le scelte di ristrutturazione (Manuale <code>§1.2</code>):</p>
+<ul>
+<li><strong>Ridondanze:</strong> se tieni un attributo derivabile (es. <code>stato_labeling</code> su <code>News</code> per filtrare velocemente le news non ancora etichettate), <strong>dichiara che è una ridondanza controllata</strong> e spiega il beneficio in lettura.</li>
+<li><strong>Gerarchie ISA / attributi composti:</strong> spiega come li hai risolti.</li>
+</ul>
+<hr>
+<h3 id="13-applicazione-al-filo-rosso-fake-news-2025--punto-1">1.3 Applicazione al Filo Rosso (Fake News 2025 – Punto 1)</h3>
+<h4 id="analisi-della-realtà-e-ipotesi-aggiuntive">Analisi della realtà e ipotesi aggiuntive</h4>
+<p>Il sistema deve gestire la raccolta di notizie Web e il loro processo di etichettatura (<em>labeling</em>) in due fasi (provvisoria da parte di esperti junior e validazione finale da parte di esperti senior), al fine di produrre un <em>training dataset</em> affidabile contro le <em>fake news</em>.</p>
+<p><strong>Ipotesi aggiuntive adottate:</strong></p>
+<ol>
+<li><strong>Chiavi surrogate:</strong> ogni entità principale usa un codice numerico univoco (<code>id_...</code>) come identificatore primario, per evitare chiavi lunghe (come l&#x27;URL) o soggette a omonimie (come nome e cognome degli esperti).</li>
+<li><strong>Unicità di <code>Topic</code> e <code>Motivazione</code>:</strong> ogni etichettatura assegna esattamente <strong>1 <code>Topic</code></strong> alla news e, solo quando <code>result = &#x27;Fake&#x27;</code>, esattamente <strong>1 delle 7 motivazioni</strong> previste (altrimenti il riferimento alla motivazione è assente/<code>NULL</code>).</li>
+<li><strong>Gestione delle 2 fasi senza perdita di dati:</strong> invece di sovrascrivere le etichette direttamente sull&#x27;entità <code>News</code>, si modella l&#x27;entità associativa <strong><code>Etichettatura</code></strong>. Per ogni news esistono al massimo <strong>2 etichettature</strong>: una in fase <code>&#x27;provvisoria&#x27;</code> (fatta da un esperto <code>junior</code>) e una in fase <code>&#x27;validata&#x27;</code> (fatta da un esperto <code>senior</code>). In questo modo si mantiene lo storico completo e si semplificano anche le query di monitoraggio.</li>
+<li><strong>Ridondanza controllata sullo stato:</strong> si mantiene l&#x27;attributo <code>stato_labeling</code> (<code>non_etichettata</code>, <code>provvisoria</code>, <code>validata</code>) sull&#x27;entità <code>News</code> per trovare subito le notizie ancora da assegnare ai junior senza interrogare ogni volta <code>Etichettatura</code>. Lo stato viene aggiornato in modo atomico dall&#x27;applicazione.</li>
+<li><strong>Ruoli degli esperti:</strong> poiché gli esperti <code>junior</code> e <code>senior</code> condividono gli stessi dati anagrafici e di accesso, non serve una gerarchia ISA separata: si usa una sola entità <code>Esperto</code> con l&#x27;attributo <code>ruolo</code> (<code>&#x27;junior&#x27;</code>, <code>&#x27;senior&#x27;</code>).</li>
+<li><strong>File multimediali:</strong> audio, video e immagini associati alle news sono salvati su filesystem/object storage; nel database si memorizzano solo il tipo e il percorso/URL della risorsa.</li>
+</ol>
+<h4 id="struttura-dello-schema-concettuale-e-r">Struttura dello Schema Concettuale (E-R)</h4>
+<blockquote>
+<p><strong>Suggerimento per il foglio d&#x27;esame:</strong> disegna il diagramma in modo spazioso usando matita e righello (poi ripassa a penna se richiesto), scrivendo le cardinalità <code>(min, max)</code> ben visibili vicino a ogni entità. Qui sotto trovi lo schema del Filo Rosso rappresentato in forma grafica testuale.</p>
+</blockquote>
+<pre><code class="lang-text"> [TipologiaFonte] (1,N) ──&lt; appartiene &gt;── (1,1) [Fonte]
+  - id_tipologia (PK)                             - id_fonte (PK)
+  - nome                                          - nome_dominio
+                                                       │ (0,N)
+                                                &lt; proviene_da &gt;
+                                                       │ (1,1)
+ [ContenutoMultimediale] (1,1) ──&lt; allega &gt;── (0,N) [News] (0,N) ──&lt; riceve &gt;── (1,1) [Commento]
+  - id_contenuto (PK)                                - id_news (PK)                    - id_commento (PK)
+  - tipo                                             - url                             - autore_commento
+  - url_risorsa                                      - data_pubblicazione              - data_ora
+                                                     - titolo (opz.)                   - testo
+                                                     - autore (opz.)
+                                                     - testo
+                                                     - stato_labeling
+                                                       │ (0,2)
+                                              &lt; viene_etichettata &gt;
+                                                       │ (1,1)
+                                                [Etichettatura]
+                                                 - id_etichettatura (PK)
+                                                 - data_ora
+                                                 - fase (&#x27;provvisoria&#x27;|&#x27;validata&#x27;)
+                                                 - result (&#x27;Fake&#x27;|&#x27;Vera&#x27;|&#x27;Dubbia&#x27;)
+                                                 - nota (opz.)
+                                      ┌────────────────┼────────────────┐
+                                (1,1) │          (1,1) │          (0,1) │
+                             &lt; svolge &gt;        &lt; classifica &gt;   &lt; motiva &gt;
+                                (0,N) │          (0,N) │          (0,N) │
+                              [Esperto]          [Topic]       [Motivazione]
+                              - id_esperto (PK)  - id_topic     - id_motivazione (PK)
+                              - nome               (PK)         - descrizione
+                              - cognome          - nome
+                              - ruolo
+                              - email
+                              - username
+                              - password_hash</code></pre>
+<p><strong>Verifica rapida delle cardinalità chiave:</strong></p>
+<ul>
+<li><code>TipologiaFonte (1,N)</code> – <code>Fonte (1,1)</code>: ogni fonte ha 1 sola tipologia; una tipologia raggruppa molte fonti (oppure <code>(0,N)</code> se una tipologia può esistere in catalogo prima di avere fonti associate: scelta valida se motivata).</li>
+<li><code>News (0,N)</code> – <code>ContenutoMultimediale (1,1)</code> e <code>News (0,N)</code> – <code>Commento (1,1)</code>: una news può non avere allegati o commenti (<code>0</code>), oppure averne molti (<code>N</code>); ogni allegato/commento appartiene esattamente a 1 news (<code>1,1</code>).</li>
+<li><code>News (0,2)</code> – <code>Etichettatura (1,1)</code>: una news parte senza etichettature (<code>0</code>) e può averne al massimo <code>2</code> (1 provvisoria + 1 validata).</li>
+<li><code>Etichettatura (0,1)</code> – <code>Motivazione (0,N)</code>: la cardinalità minima <code>0</code> lato <code>Etichettatura</code> rappresenta esattamente la regola del testo (<em>motivazione presente solo se <code>result = &#x27;Fake&#x27;</code></em>).</li>
+</ul>
+<h3 id="14-errori-tipici-vs-risposta-da-2020-punto-1">1.4 Errori tipici vs Risposta da 20/20 (Punto 1)</h3>
+<table><thead><tr>
+<th>Errore tipico (fa perdere punti)</th>
+<th>Risposta da 20/20</th>
+</tr></thead><tbody>
+<tr>
+<td>Disegnare subito l&#x27;E-R senza scrivere analisi né ipotesi aggiuntive.</td>
+<td>Dedicare 10–15 righe a un elenco chiaro di ipotesi motivate prima del diagramma.</td>
+</tr>
+<tr>
+<td>Scrivere solo <code>1:N</code> senza indicare la cardinalità minima (<code>0</code> oppure <code>1</code>).</td>
+<td>Indicare sempre <code>(min, max)</code> su <strong>tutti</strong> i rami e verificare gli zeri facoltativi.</td>
+</tr>
+<tr>
+<td>Mettere <code>allegati</code> o <code>commenti</code> come attributo testuale dentro <code>News</code>.</td>
+<td>Separarli subito in entità dedicate collegate <code>1:N</code> (evita violazioni di 1FN).</td>
+</tr>
+<tr>
+<td>Mettere <code>id_topic</code> e <code>result</code> solo dentro <code>News</code>, sovrascrivendo il lavoro del junior.</td>
+<td>Separare <code>Etichettatura</code> per gestire in modo pulito le 2 fasi e le query su junior/senior.</td>
+</tr>
+<tr>
+<td>Dimenticare le credenziali di accesso (<code>username</code>, <code>password_hash</code>, <code>ruolo</code>).</td>
+<td>Inserire gli attributi di autenticazione negli attori che usano l&#x27;area riservata.</td>
+</tr>
+</tbody></table>
+<h3 id="15-checklist-del-punto-1-prima-di-passare-al-punto-2">1.5 Checklist del Punto 1 (prima di passare al Punto 2)</h3>
+<ul>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> Ho esplicitato almeno 4–6 ipotesi aggiuntive chiare e pertinenti?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> Ogni entità ha una chiave primaria chiara?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> Ogni associazione ha le cardinalità <code>(min, max)</code> su <strong>entrambi</strong> i lati?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> Non ci sono attributi multivalore nascosti dentro un&#x27;entità?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> Se ho tenuto una ridondanza, l&#x27;ho dichiarata e motivata?</li>
+</ul>
+<p><em>(Per approfondire cardinalità, ristrutturazione, ternarie e gerarchie ISA, vedi Manuale Tecnico <code>§1.1</code>, <code>§1.2</code>, <code>§1.3</code>.)</em></p>
+<hr>
+<h2 id="2-punto-2--schema-logico-relazionale-e-controllo-in-3ª-forma-normale-3fn">2. Punto 2 – Schema Logico Relazionale e controllo in 3ª Forma Normale (3FN)</h2>
+<h3 id="21-cosa-chiede-la-commissione">2.1 Cosa chiede la commissione</h3>
+<p>La commissione vuole verificare che tu sappia <strong>tradurre meccanicamente e senza errori</strong> il diagramma E-R in tabelle relazionali (Indicatore 1 e Indicatore 3), evitando dati duplicati e anomalie.</p>
+<h3 id="22-metodo-passo-dopo-passo">2.2 Metodo passo dopo passo</h3>
+<h4 id="passo-1--dichiara-subito-la-legenda-grafica">Passo 1 – Dichiara subito la legenda grafica</h4>
+<p>Sul foglio d&#x27;esame scrivi sempre 2 righe di legenda in cima al Punto 2. Così il commissario capisce al volo la tua notazione:</p>
+<ul>
+<li><strong>Chiave primaria (PK):</strong> attributo sottolineato (in digitale: <strong>grassetto</strong>).</li>
+<li><strong>Chiave esterna (FK):</strong> attributo seguito da asterisco <code>*</code> (o prefisso <code>FK_</code>) con indicazione della tabella riferita.</li>
+<li><strong>Attributo facoltativo:</strong> indicato con <code>(opz.)</code> o <code>(NULL)</code>.</li>
+</ul>
+<h4 id="passo-2--applica-le-4-regole-doro-di-traduzione-manuale-13">Passo 2 – Applica le 4 regole d&#x27;oro di traduzione (Manuale <code>§1.3</code>)</h4>
+<ol>
+<li><strong>Ogni entità</strong> diventa una <strong>tabella</strong> con i suoi attributi e la sua <strong>chiave primaria</strong>.</li>
+<li><strong>Associazione <code>1:N</code>:</strong> non si crea una nuova tabella! Si porta la chiave primaria del lato <strong><code>1</code></strong> (dove la cardinalità massima verso l&#x27;altra entità è <code>N</code>) dentro la tabella del lato <strong><code>N</code></strong> (dove la cardinalità massima è <code>1</code>) come <strong>chiave esterna (FK)</strong>.  <br><em>Trucco infallibile per non sbagliare mai lato:</em> chiediti <em>&quot;Quale delle due righe punta a un solo padre?&quot;</em>. La FK va sempre nella tabella che ha cardinalità <code>(0,1)</code> o <code>(1,1)</code> verso l&#x27;altra! Esempio: una <code>News</code> proviene da <code>(1,1)</code> <code>Fonte</code> → quindi <code>id_fonte*</code> va dentro <code>News</code>.</li>
+<li><strong>Associazione <code>N:M</code>:</strong> si crea una <strong>nuova tabella ponte</strong> la cui chiave primaria è la coppia delle due chiavi esterne <code>(pk1*, pk2*)</code>, più eventuali attributi dell&#x27;associazione. (Se la stessa coppia può ripetersi nel tempo, si aggiunge una data/timestamp alla chiave primaria oppure si usa un <code>id</code> surrogato con vincolo <code>UNIQUE</code> opportuno).</li>
+<li><strong>Associazione <code>1:1</code>:</strong> si inserisce la FK (con vincolo <code>UNIQUE</code>) nella tabella con partecipazione obbligatoria <code>(1,1)</code>, oppure si accorpano le due tabelle motivando la scelta.</li>
+</ol>
+<h4 id="passo-3--verifica-rapida-della-3ª-forma-normale-3fn">Passo 3 – Verifica rapida della 3ª Forma Normale (3FN)</h4>
+<p>Dedica 3 minuti a controllare che lo schema sia in <strong>3FN</strong> (Manuale <code>§1.4</code>) e <strong>scrivi una riga di conferma</strong> nel compito:</p>
+<ul>
+<li><strong>1FN:</strong> ogni colonna contiene un solo valore semplice (niente elenchi separati da virgola, niente gruppi ripetuti tipo <code>img1, img2, img3</code> quando il numero è variabile).</li>
+<li><strong>2FN:</strong> se una tabella ha una <strong>chiave primaria composta</strong>, ogni colonna non chiave dipende da <em>tutta</em> la chiave e non solo da una parte di essa.</li>
+<li><strong>3FN:</strong> nessuna colonna non chiave dipende da un&#x27;altra colonna non chiave (esempio classico: non mettere <code>nome_tipologia_fonte</code> dentro <code>News</code>, perché dipende da <code>id_fonte</code>, non direttamente da <code>id_news</code>).</li>
+</ul>
+<hr>
+<h3 id="23-applicazione-al-filo-rosso-fake-news-2025--punto-2">2.3 Applicazione al Filo Rosso (Fake News 2025 – Punto 2)</h3>
+<p><strong>Legenda usata:</strong> <strong>grassetto</strong> (su carta: <em>sottolineato</em>) = Chiave Primaria (PK); <code>*</code> = Chiave Esterna (FK); <code>(NULL)</code> = valore facoltativo.</p>
+<ol>
+<li><code>TipologieFonti(</code><strong><code>id_tipologia</code></strong>, <code>nome)</code>  <br><em>Vincolo:</em> <code>nome</code> <code>UNIQUE</code>.</li>
+<li><code>Fonti(</code><strong><code>id_fonte</code></strong>, <code>nome_dominio</code>, <code>id_tipologia</code>*)`  <br><em>FK:</em> <code>id_tipologia</code> → <code>TipologieFonti(id_tipologia)</code>.</li>
+<li><code>Topics(</code><strong><code>id_topic</code></strong>, <code>nome)</code>  <br><em>Vincolo:</em> <code>nome</code> <code>UNIQUE</code>.</li>
+<li><code>Motivazioni(</code><strong><code>id_motivazione</code></strong>, <code>descrizione)</code>  <br><em>Vincolo:</em> <code>descrizione</code> <code>UNIQUE</code>.</li>
+<li><code>Esperti(</code><strong><code>id_esperto</code></strong>, <code>nome</code>, <code>cognome</code>, <code>ruolo</code>, <code>email</code>, <code>username</code>, <code>password_hash)</code>  <br><em>Vincoli:</em> <code>ruolo ∈ {&#x27;junior&#x27;, &#x27;senior&#x27;}</code>; <code>email</code> e <code>username</code> <code>UNIQUE</code>.</li>
+<li><code>News(</code><strong><code>id_news</code></strong>, <code>url</code>, <code>data_pubblicazione</code>, <code>titolo (NULL)</code>, <code>autore (NULL)</code>, <code>testo</code>, <code>stato_labeling</code>, <code>id_fonte</code>*)`  <br><em>FK:</em> <code>id_fonte</code> → <code>Fonti(id_fonte)</code>.<br><em>Vincoli:</em> <code>stato_labeling ∈ {&#x27;non_etichettata&#x27;, &#x27;provvisoria&#x27;, &#x27;validata&#x27;}</code>.</li>
+<li><code>ContenutiMultimediali(</code><strong><code>id_contenuto</code></strong>, <code>tipo</code>, <code>url_risorsa</code>, <code>id_news</code>*)`  <br><em>FK:</em> <code>id_news</code> → <code>News(id_news)</code>.<br><em>Vincolo:</em> <code>tipo ∈ {&#x27;audio&#x27;, &#x27;video&#x27;, &#x27;immagine&#x27;}</code>.</li>
+<li><code>Commenti(</code><strong><code>id_commento</code></strong>, <code>autore_commento</code>, <code>data_ora</code>, <code>testo</code>, <code>id_news</code>*)`  <br><em>FK:</em> <code>id_news</code> → <code>News(id_news)</code>.</li>
+<li><code>Etichettature(</code><strong><code>id_etichettatura</code></strong>, <code>data_ora</code>, <code>fase</code>, <code>result</code>, <code>nota (NULL)</code>, <code>id_news</code><em>, <code>id_esperto</code></em>, <code>id_topic</code><em>, <code>id_motivazione</code></em> <code>(NULL)</code>)  <br><em>FK:</em> <code>id_news</code> → <code>News(id_news)</code>; <code>id_esperto</code> → <code>Esperti(id_esperto)</code>; <code>id_topic</code> → <code>Topics(id_topic)</code>; <code>id_motivazione</code> → <code>Motivazioni(id_motivazione)</code>.<br><em>Vincoli logici:</em><br>- <code>UNIQUE(id_news, fase)</code> → impedisce che la stessa news abbia 2 etichettature provvisorie o 2 validazioni finali;<br>- <code>fase ∈ {&#x27;provvisoria&#x27;, &#x27;validata&#x27;}</code> e <code>result ∈ {&#x27;Fake&#x27;, &#x27;Vera&#x27;, &#x27;Dubbia&#x27;}</code>;<br>- vincolo condizionale: se <code>result = &#x27;Fake&#x27;</code> allora <code>id_motivazione</code> è obbligatorio (<code>NOT NULL</code>), altrimenti <code>id_motivazione</code> è <code>NULL</code>.</li>
+</ol>
+<p><strong>Verifica di normalizzazione (3FN):</strong> tutte le tabelle hanno attributi atomici (1FN), usano chiavi primarie singole eliminando dipendenze parziali (2FN) e separano <code>TipologieFonti</code>, <code>Fonti</code>, <code>Topics</code> e <code>Motivazioni</code> in tabelle dedicate eliminando dipendenze transitive (3FN).</p>
+<h3 id="24-errori-tipici-vs-risposta-da-2020-punto-2">2.4 Errori tipici vs Risposta da 20/20 (Punto 2)</h3>
+<table><thead><tr>
+<th>Errore tipico</th>
+<th>Risposta da 20/20</th>
+</tr></thead><tbody>
+<tr>
+<td>Mettere la FK sul lato sbagliato della <code>1:N</code> (es. <code>id_news*</code> dentro <code>Fonti</code>).</td>
+<td>Controllare sempre: ogni <code>News</code> ha 1 sola <code>Fonte</code> → quindi <code>id_fonte*</code> sta in <code>News</code>.</td>
+</tr>
+<tr>
+<td>Cambiare i nomi di tabelle o attributi rispetto all&#x27;E-R del Punto 1.</td>
+<td>Mantenere corrispondenza 1-a-1 tra i nomi dell&#x27;E-R e quelli dello schema logico.</td>
+</tr>
+<tr>
+<td>Non indicare a quale tabella punta ogni chiave esterna.</td>
+<td>Esplicitare sempre <code>FK: colonna → TabellaPadre(pk)</code> per ogni chiave esterna.</td>
+</tr>
+<tr>
+<td>Non spiegare i vincoli di unicità o opzionalità importanti.</td>
+<td>Segnalare <code>(NULL)</code>, <code>UNIQUE</code> e vincoli di dominio chiave subito sotto le tabelle.</td>
+</tr>
+</tbody></table>
+<h3 id="25-checklist-del-punto-2">2.5 Checklist del Punto 2</h3>
+<ul>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> Ho inserito una legenda chiara per PK e FK?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> Tutte le entità e le associazioni <code>N:M</code> dell&#x27;E-R sono presenti?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> Ogni FK è sul lato corretto e indica la tabella di riferimento?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> Ho verificato e dichiarato che lo schema rispetta la 3FN?</li>
+</ul>
+<p><em>(Per approfondire traduzione E-R e forme normali, vedi Manuale Tecnico <code>§1.3</code> e <code>§1.4</code>.)</em></p>
+<hr>
+<h2 id="3-punto-3--definizione-sql-ddl-di-un-sottoinsieme-di-tabelle">3. Punto 3 – Definizione SQL (DDL) di un sottoinsieme di tabelle</h2>
+<h3 id="31-cosa-chiede-la-commissione">3.1 Cosa chiede la commissione</h3>
+<p>La traccia chiede quasi sempre: <em>&quot;Definizione in linguaggio SQL (DDL) di un sottoinsieme delle relazioni contenenti vincoli di integrità referenziale e/o vincoli di dominio&quot;</em>.<br>
+Non devi scrivere tutte e 9 le tabelle! Scriverle tutte ti farebbe perdere 15 minuti inutili. Devi invece <strong>scegliere bene</strong> un sottoinsieme rappresentativo.</p>
+<h3 id="32-come-scegliere-le-tabelle-giuste-strategia-intelligente">3.2 Come scegliere le tabelle giuste (strategia intelligente)</h3>
+<p>Scegli <strong>3 o 4 tabelle collegate tra loro</strong> che permettano al commissario di vedere subito che padroneggi l&#x27;intero DDL di MySQL 8+ (Manuale <code>§2.1–§2.2</code>):</p>
+<ol>
+<li><strong>Includi almeno 1–2 tabelle padre</strong> (con <code>PRIMARY KEY</code>, <code>AUTO_INCREMENT</code>, <code>NOT NULL</code>, <code>UNIQUE</code>, <code>ENUM</code>).</li>
+<li><strong>Includi la tabella centrale/figlio più ricca</strong> (quella con più <code>FOREIGN KEY</code>, vincoli <code>ON DELETE</code>/<code>ON UPDATE</code>, <code>DEFAULT</code> e almeno un <code>CHECK</code>).</li>
+<li><strong>Scrivi le <code>CREATE TABLE</code> nell&#x27;ordine corretto (prima i padri, poi i figli):</strong> un DBMS reale genera errore se crei una <code>FOREIGN KEY</code> verso una tabella che non esiste ancora. Se una tabella padre non fa parte del sottoinsieme scelto, scrivilo in un breve commento SQL (<code>-- Si assumono già create Fonti, Topics e Motivazioni</code>).</li>
+<li><strong>Spiega in 2 righe perché hai scelto proprio quel sottoinsieme</strong> (Indicatore 2 e Indicatore 4).</li>
+</ol>
+<h3 id="33-come-scegliere-i-tipi-di-dato-e-le-azioni-referenziali">3.3 Come scegliere i tipi di dato e le azioni referenziali</h3>
+<p>Usa questa mini-tabella decisionale per non avere dubbi:</p>
+<table><thead><tr>
+<th>Dato da salvare</th>
+<th>Tipo SQL consigliato (MySQL 8+)</th>
+<th>Errore da evitare</th>
+</tr></thead><tbody>
+<tr>
+<td>Identificatore numerico</td>
+<td><code>INT AUTO_INCREMENT PRIMARY KEY</code></td>
+<td>Dimenticare <code>AUTO_INCREMENT</code> quando usi chiavi surrogate.</td>
+</tr>
+<tr>
+<td>Testi brevi (nomi, email, URL)</td>
+<td><code>VARCHAR(n)</code> (es. <code>VARCHAR(80)</code>, <code>VARCHAR(500)</code>)</td>
+<td>Usare <code>CHAR(80)</code> (spreca spazi) o <code>VARCHAR</code> senza lunghezza.</td>
+</tr>
+<tr>
+<td>Testi lunghi (articoli, note)</td>
+<td><code>TEXT</code> o <code>LONGTEXT</code></td>
+<td>Usare <code>VARCHAR(255)</code> per il testo completo di un articolo.</td>
+</tr>
+<tr>
+<td>Prezzi, budget, importi</td>
+<td><code>DECIMAL(10, 2)</code></td>
+<td>Usare <code>FLOAT</code> o <code>DOUBLE</code> (errori di arrotondamento sui centesimi).</td>
+</tr>
+<tr>
+<td>Date e istanti temporali</td>
+<td><code>DATE</code> (solo giorno) / <code>DATETIME</code> (giorno + ora)</td>
+<td>Salvare le date come <code>VARCHAR</code> (impedisce confronti e <code>DATE_SUB</code>).</td>
+</tr>
+<tr>
+<td>Valori scelti da una lista chiusa</td>
+<td><code>ENUM(&#x27;val1&#x27;, &#x27;val2&#x27;)</code> oppure <code>VARCHAR</code> + <code>CHECK</code></td>
+<td>Lasciare testo libero senza vincolo di dominio.</td>
+</tr>
+</tbody></table>
+<p><strong>Quando usare <code>ON DELETE</code> nelle chiavi esterne:</strong></p>
+<ul>
+<li><code>ON DELETE RESTRICT</code> (o <code>NO ACTION</code>): <strong>scelta di default più sicura</strong>. Impedisce di cancellare un padre (es. un <code>Esperto</code> o un <code>Topic</code>) se ci sono già righe collegate.</li>
+<li><code>ON DELETE CASCADE</code>: usalo solo quando i figli <strong>non hanno senso senza il padre</strong> (es. cancellando una <code>News</code>, si cancellano anche i suoi <code>Commenti</code> o <code>ContenutiMultimediali</code>).</li>
+<li><code>ON DELETE SET NULL</code>: usalo solo se la colonna FK <strong>accetta <code>NULL</code></strong> (es. una motivazione opzionale).</li>
+<li><code>ON UPDATE CASCADE</code>: ottima prassi generale per propagare eventuali modifiche alla chiave primaria.</li>
+</ul>
+<hr>
+<h3 id="34-applicazione-al-filo-rosso-fake-news-2025--punto-3">3.4 Applicazione al Filo Rosso (Fake News 2025 – Punto 3)</h3>
+<p><strong>Scelta motivata del sottoinsieme:</strong> si definiscono in DDL le tabelle <code>Esperti</code>, <code>News</code> ed <code>Etichettature</code> (assumendo già create le tabelle di catalogo <code>Fonti</code>, <code>Topics</code> e <code>Motivazioni</code>), perché concentrano i principali vincoli di integrità referenziale, di unicità composta, di dominio (<code>ENUM</code>) e condizionali (<code>CHECK</code>).</p>
+<pre><code class="lang-sql">-- Si assumono già definite le tabelle di catalogo:
+-- TipologieFonti, Fonti(id_fonte), Topics(id_topic), Motivazioni(id_motivazione).
+
+CREATE TABLE Esperti (
+    id_esperto INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(50) NOT NULL,
+    cognome VARCHAR(50) NOT NULL,
+    ruolo ENUM(&#x27;junior&#x27;, &#x27;senior&#x27;) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    username VARCHAR(40) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE News (
+    id_news INT AUTO_INCREMENT PRIMARY KEY,
+    url VARCHAR(500) NOT NULL,
+    data_pubblicazione DATE NOT NULL,
+    titolo VARCHAR(255) NULL,
+    autore VARCHAR(100) NULL,
+    testo LONGTEXT NOT NULL,
+    stato_labeling ENUM(&#x27;non_etichettata&#x27;, &#x27;provvisoria&#x27;, &#x27;validata&#x27;)
+        NOT NULL DEFAULT &#x27;non_etichettata&#x27;,
+    id_fonte INT NOT NULL,
+    CONSTRAINT fk_news_fonte
+        FOREIGN KEY (id_fonte) REFERENCES Fonti(id_fonte)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE
+);
+
+CREATE TABLE Etichettature (
+    id_etichettatura INT AUTO_INCREMENT PRIMARY KEY,
+    data_ora DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    fase ENUM(&#x27;provvisoria&#x27;, &#x27;validata&#x27;) NOT NULL,
+    result ENUM(&#x27;Fake&#x27;, &#x27;Vera&#x27;, &#x27;Dubbia&#x27;) NOT NULL,
+    nota TEXT NULL,
+    id_news INT NOT NULL,
+    id_esperto INT NOT NULL,
+    id_topic INT NOT NULL,
+    id_motivazione INT NULL,
+
+    -- Al massimo 1 etichettatura provvisoria e 1 validata per ciascuna news
+    CONSTRAINT uq_news_fase UNIQUE (id_news, fase),
+
+    -- Vincolo di dominio condizionale: motivazione presente se e solo se result = &#x27;Fake&#x27;
+    CONSTRAINT chk_fake_motivazione CHECK (
+        (result = &#x27;Fake&#x27; AND id_motivazione IS NOT NULL)
+        OR
+        (result &lt;&gt; &#x27;Fake&#x27; AND id_motivazione IS NULL)
+    ),
+
+    CONSTRAINT fk_etich_news
+        FOREIGN KEY (id_news) REFERENCES News(id_news)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+    CONSTRAINT fk_etich_esperto
+        FOREIGN KEY (id_esperto) REFERENCES Esperti(id_esperto)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE,
+    CONSTRAINT fk_etich_topic
+        FOREIGN KEY (id_topic) REFERENCES Topics(id_topic)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE,
+    CONSTRAINT fk_etich_motivazione
+        FOREIGN KEY (id_motivazione) REFERENCES Motivazioni(id_motivazione)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE
+);</code></pre>
+<h3 id="35-errori-tipici-vs-risposta-da-2020-punto-3">3.5 Errori tipici vs Risposta da 20/20 (Punto 3)</h3>
+<table><thead><tr>
+<th>Errore tipico</th>
+<th>Risposta da 20/20</th>
+</tr></thead><tbody>
+<tr>
+<td>Definire solo 2 tabelle banali (es. <code>Topics</code> e <code>Motivazioni</code>) senza nessuna <code>FOREIGN KEY</code>.</td>
+<td>Scegliere 3–4 tabelle collegate padre → figlio che mostrino <code>FK</code>, <code>UNIQUE</code>, <code>ENUM</code> e <code>CHECK</code>.</td>
+</tr>
+<tr>
+<td>Scrivere <code>VARCHAR</code> senza lunghezza o <code>password VARCHAR(20)</code> in chiaro.</td>
+<td>Usare sempre lunghezze esplicite e <code>password_hash VARCHAR(255)</code> (per <code>bcrypt</code>/<code>Argon2</code>).</td>
+</tr>
+<tr>
+<td>Mettere una virgola prima della parentesi chiusa <code>);</code> o dimenticare il punto e virgola finale.</td>
+<td>Rileggere ogni <code>CREATE TABLE</code> riga per riga controllando virgole, parentesi e <code>;</code>.</td>
+</tr>
+<tr>
+<td>Usare <code>ON DELETE SET NULL</code> su una colonna dichiarata <code>NOT NULL</code>.</td>
+<td>Verificare coerenza tra <code>NULL</code>/<code>NOT NULL</code> della FK e clausola <code>ON DELETE</code>.</td>
+</tr>
+</tbody></table>
+<h3 id="36-checklist-del-punto-3">3.6 Checklist del Punto 3</h3>
+<ul>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> Ho motivato brevemente la scelta del sottoinsieme?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> L&#x27;ordine delle <code>CREATE TABLE</code> rispetta la sequenza padre → figlio?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> Ci sono sia vincoli di integrità referenziale (<code>FOREIGN KEY</code>) sia vincoli di dominio (<code>NOT NULL</code>, <code>UNIQUE</code>, <code>ENUM</code>/<code>CHECK</code>)?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> Tutti i nomi di tabelle e colonne sono identici al Punto 2?</li>
+</ul>
+<p><em>(Per approfondire DDL, <code>ALTER TABLE</code>, <code>INDEX</code>, <code>VIEW</code> e <code>TRIGGER</code>, vedi Manuale Tecnico <code>§2.1</code> e <code>§2.2</code>.)</em></p>
+<hr>
+<h2 id="4-punto-4--interrogazioni-sql-select">4. Punto 4 – Interrogazioni SQL (<code>SELECT</code>)</h2>
+<h3 id="41-cosa-chiede-la-commissione">4.1 Cosa chiede la commissione</h3>
+<p>La traccia propone quasi sempre <strong>3 o 4 query</strong> di difficoltà crescente. È uno dei punti più oggettivi dell&#x27;intera prova: una query sintatticamente e logicamente corretta fa guadagnare molti punti su Conoscenze, Competenze e Completezza.</p>
+<h3 id="42-il-metodo-delle-5-domande-prima-di-scrivere-una-sola-parola-di-sql">4.2 Il metodo delle 5 domande (prima di scrivere una sola parola di SQL)</h3>
+<p>Non partire mai a scrivere <code>SELECT ...</code> d&#x27;istinto. Rispondi mentalmente a queste <strong>5 domande nell&#x27;ordine esatto</strong>:</p>
+<ol>
+<li><strong>Che cosa devo mostrare in uscita?</strong> → clausola <code>SELECT</code> (usa alias leggibili con <code>AS</code>, es. <code>COUNT(...) AS num_fake</code>).</li>
+<li><strong>In quali tabelle si trovano i dati e come le collego?</strong> → <code>FROM</code> + <code>JOIN ... ON</code> (oppure <code>LEFT JOIN</code> se devi mostrare anche gli zeri!).</li>
+<li><strong>Quali singole righe devo filtrare PRIMA di contare o sommare?</strong> → clausola <code>WHERE</code>.</li>
+<li><strong>Devo raggruppare per categoria e/o filtrare i gruppi?</strong> → <code>GROUP BY</code> (includi tutte le colonne non aggregate della <code>SELECT</code>!) + eventuale <code>HAVING</code>.</li>
+<li><strong>Serve un ordinamento o devo trovare un massimo/minimo?</strong> → <code>ORDER BY</code> + eventuale subquery con <code>MAX</code> o <code>LIMIT</code>.</li>
+</ol>
+<h3 id="43-i-5-pattern-desame-ricorrenti-e-le-loro-trappole">4.3 I 5 pattern d&#x27;esame ricorrenti (e le loro trappole)</h3>
+<p>Dall&#x27;analisi di tutte le prove ITIA 2015–2025 emergono <strong>5 schemi che tornano quasi ogni anno</strong> (Manuale <code>§2.4</code>):</p>
+<ol>
+<li><strong>Elenco filtrato e ordinato:</strong> <code>JOIN</code> tra 2–3 tabelle + <code>WHERE</code> su parametro + <code>ORDER BY ... ASC/DESC</code>.  <br><em>Come scrivere i parametri della traccia:</em> quando la traccia dice <em>&quot;per uno specifico argomento&quot;</em> o <em>&quot;in un determinato periodo&quot;</em>, puoi scrivere un valore realistico di esempio (es. <code>&#x27;Economia&#x27;</code>, <code>&#x27;2025-01-01&#x27;</code>) oppure un segnaposto chiaro (es. <code>:topic</code>), <strong>dichiarandolo in un commento SQL</strong>.</li>
+<li><strong>Conteggio per categoria &quot;anche quando vale 0&quot;:</strong> quando la traccia dice <em>&quot;per ciascun Topic&quot;</em> o <em>&quot;per ogni singola motivazione&quot;</em>, usare un semplice <code>INNER JOIN</code> <strong>nasconde le categorie con 0 elementi</strong>.  <br>- Usa <strong><code>LEFT JOIN</code></strong> partendo dalla tabella di catalogo (<code>Topics</code>, <code>Motivazioni</code>, <code>Settori</code>, ecc.).<br>- Conta <strong><code>COUNT(tabella_figlio.id)</code></strong> (e MAI <code>COUNT(*)</code>, che conterebbe <code>1</code> anche quando la riga collegata è <code>NULL</code>!).<br>- <strong>Trappola mortale da evitare:</strong> non filtrare le colonne della tabella in <code>LEFT JOIN</code> dentro il <code>WHERE</code>, altrimenti annulli il <code>LEFT JOIN</code> e lo trasformi di nuovo in un <code>INNER JOIN</code>! Metti i filtri nella condizione <code>ON</code> oppure dentro una <strong>sottoquery (tabella derivata)</strong> messa in <code>LEFT JOIN</code>.</li>
+<li><strong>Filtri su date e durate:</strong><br>- Ultimo anno: <code>data_pubblicazione &gt;= DATE_SUB(CURDATE(), INTERVAL 1 YEAR)</code><br>- Ultimo mese: <code>data_ora &gt;= DATE_SUB(NOW(), INTERVAL 1 MONTH)</code><br>- Periodo tra due date: <code>data_pubblicazione BETWEEN &#x27;2025-01-01&#x27; AND &#x27;2025-06-30&#x27;</code><br>- Durata in giorni/ore: <code>DATEDIFF(data_fine, data_inizio)</code> oppure <code>TIMESTAMPDIFF(HOUR, inizio, fine)</code>.</li>
+<li><strong><code>WHERE</code> contro <code>HAVING</code>:</strong><br>- <code>WHERE</code> filtra <strong>singole righe</strong> <em>prima</em> del <code>GROUP BY</code> (non può mai contenere <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MAX</code>, <code>MIN</code>).<br>- <code>HAVING</code> filtra <strong>gruppi</strong> <em>dopo</em> il <code>GROUP BY</code> (es. <code>HAVING COUNT(*) &gt; 5</code>).</li>
+<li><strong>Trovare il massimo (&quot;chi ha fatto di più&quot;):</strong><br>- Soluzione rapida in MySQL: <code>ORDER BY totale DESC LIMIT 1</code> (attenzione: restituisce solo 1 riga anche se ci sono due persone a pari merito).<br>- <strong>Soluzione completa da 20/20 (gestisce i pari merito):</strong> usa <code>HAVING COUNT(*) = (SELECT MAX(cnt) FROM ( ... ) AS sub)</code> oppure <code>HAVING COUNT(*) &gt;= ALL (SELECT COUNT(*) ... GROUP BY ...)</code>.</li>
+</ol>
+<hr>
+<h3 id="44-applicazione-al-filo-rosso-fake-news-2025--punto-4">4.4 Applicazione al Filo Rosso (Fake News 2025 – Punto 4)</h3>
+<p>Prima di scrivere le query, chiarisci con una riga di ipotesi: <strong>le statistiche ufficiali sulle news classificate come <code>Fake</code> considerano le etichettature validate (<code>fase = &#x27;validata&#x27;</code>)</strong>, cioè quelle definitive approvate dagli esperti senior.</p>
+<h4 id="query-4a--numero-di-news-classificate-come-fake-per-ciascun-topic-pubblicate-nellultimo-anno">Query 4a – Numero di news classificate come <code>Fake</code> per ciascun <code>Topic</code>, pubblicate nell&#x27;ultimo anno</h4>
+<p><em>Ragionamento:</em> partiamo da <code>Topics</code> con <code>LEFT JOIN</code> su una sottoquery che estrae le sole news <code>Fake</code> validate e pubblicate nell&#x27;ultimo anno. In questo modo compaiono <strong>tutti</strong> i <code>Topic</code>, anche quelli con <code>0</code> fake news!</p>
+<pre><code class="lang-sql">-- 4a) Numero di news Fake (validate) per ciascun Topic pubblicate nell&#x27;ultimo anno
+SELECT t.nome AS topic,
+       COUNT(f.id_news) AS num_fake
+FROM Topics t
+LEFT JOIN (
+    SELECT e.id_topic, e.id_news
+    FROM Etichettature e
+    JOIN News n ON e.id_news = n.id_news
+    WHERE e.fase = &#x27;validata&#x27;
+      AND e.result = &#x27;Fake&#x27;
+      AND n.data_pubblicazione &gt;= DATE_SUB(CURDATE(), INTERVAL 1 YEAR)
+) AS f ON f.id_topic = t.id_topic
+GROUP BY t.id_topic, t.nome
+ORDER BY num_fake DESC, t.nome ASC;</code></pre>
+<h4 id="query-4b--numero-di-news-analizzate-da-un-certo-esperto-senior-forniti-nome-e-cognome">Query 4b – Numero di news analizzate da un certo esperto senior (forniti nome e cognome)</h4>
+<p><em>Ragionamento:</em> colleghiamo <code>Esperti</code> ed <code>Etichettature</code>, filtriamo <code>ruolo = &#x27;senior&#x27;</code>, <code>fase = &#x27;validata&#x27;</code>, <code>nome</code> e <code>cognome</code>. Usiamo <code>GROUP BY esp.id_esperto</code> per gestire correttamente anche eventuali casi di omonimia tra due esperti con lo stesso nome e cognome.</p>
+<pre><code class="lang-sql">-- 4b) Numero di news validate da un certo esperto senior (parametri: nome, cognome)
+SELECT esp.id_esperto,
+       esp.nome,
+       esp.cognome,
+       COUNT(e.id_news) AS news_analizzate
+FROM Esperti esp
+LEFT JOIN Etichettature e
+       ON e.id_esperto = esp.id_esperto
+      AND e.fase = &#x27;validata&#x27;
+WHERE esp.ruolo = &#x27;senior&#x27;
+  AND esp.nome = &#x27;Mario&#x27;
+  AND esp.cognome = &#x27;Rossi&#x27;
+GROUP BY esp.id_esperto, esp.nome, esp.cognome;</code></pre>
+<h4 id="query-4c--dato-un-topic-e-un-periodo-di-pubblicazione-numero-di-news-fake-per-ogni-singola-motivazione">Query 4c – Dato un <code>Topic</code> e un periodo di pubblicazione, numero di news <code>Fake</code> per ogni singola motivazione</h4>
+<p><em>Ragionamento:</em> come nella 4a, vogliamo mostrare <strong>tutte le 7 motivazioni</strong>, anche se una motivazione ha <code>0</code> occorrenze per quel topic e quel periodo. Mettiamo quindi <code>Topics</code> e <code>News</code> nella sottoquery filtrata e poi la colleghiamo in <code>LEFT JOIN</code> a <code>Motivazioni</code> (evitando così la trappola del <code>WHERE</code> che cancella gli zeri!).</p>
+<pre><code class="lang-sql">-- 4c) Dato un Topic e un periodo, numero di news Fake per ogni motivazione
+-- Parametri di esempio: Topic = &#x27;Economia&#x27;, periodo 2025-01-01 .. 2025-06-30
+SELECT m.descrizione AS motivazione,
+       COUNT(f.id_news) AS num_fake
+FROM Motivazioni m
+LEFT JOIN (
+    SELECT e.id_motivazione, e.id_news
+    FROM Etichettature e
+    JOIN Topics t ON e.id_topic = t.id_topic
+    JOIN News n ON e.id_news = n.id_news
+    WHERE e.fase = &#x27;validata&#x27;
+      AND e.result = &#x27;Fake&#x27;
+      AND t.nome = &#x27;Economia&#x27;
+      AND n.data_pubblicazione BETWEEN &#x27;2025-01-01&#x27; AND &#x27;2025-06-30&#x27;
+) AS f ON f.id_motivazione = m.id_motivazione
+GROUP BY m.id_motivazione, m.descrizione
+ORDER BY num_fake DESC, m.descrizione ASC;</code></pre>
+<h4 id="query-4d--nominativo-delloperatore-senior-con-il-maggior-numero-di-validazioni-nellultimo-mese-delle-news-di-tipo-fake">Query 4d – Nominativo dell&#x27;operatore senior con il maggior numero di validazioni nell&#x27;ultimo mese delle news di tipo <code>Fake</code></h4>
+<p><em>Ragionamento:</em> raggruppiamo le validazioni <code>Fake</code> dell&#x27;ultimo mese per esperto senior, poi confrontiamo il conteggio di ciascuno con il massimo complessivo tramite <code>HAVING COUNT(*) &gt;= ALL (...)</code>. Questa forma è compatta, pulita e restituisce <strong>tutti i vincitori</strong> in caso di pari merito.</p>
+<pre><code class="lang-sql">-- 4d) Operatore senior con il maggior numero di validazioni Fake nell&#x27;ultimo mese
+-- Gestisce anche eventuali pari merito (ex-aequo)
+SELECT esp.nome,
+       esp.cognome,
+       COUNT(e.id_etichettatura) AS num_validazioni_fake
+FROM Esperti esp
+JOIN Etichettature e ON e.id_esperto = esp.id_esperto
+WHERE esp.ruolo = &#x27;senior&#x27;
+  AND e.fase = &#x27;validata&#x27;
+  AND e.result = &#x27;Fake&#x27;
+  AND e.data_ora &gt;= DATE_SUB(NOW(), INTERVAL 1 MONTH)
+GROUP BY esp.id_esperto, esp.nome, esp.cognome
+HAVING COUNT(e.id_etichettatura) &gt;= ALL (
+    SELECT COUNT(e2.id_etichettatura)
+    FROM Esperti esp2
+    JOIN Etichettature e2 ON e2.id_esperto = esp2.id_esperto
+    WHERE esp2.ruolo = &#x27;senior&#x27;
+      AND e2.fase = &#x27;validata&#x27;
+      AND e2.result = &#x27;Fake&#x27;
+      AND e2.data_ora &gt;= DATE_SUB(NOW(), INTERVAL 1 MONTH)
+    GROUP BY esp2.id_esperto
+);</code></pre>
+<blockquote>
+<p><strong>Nota utile:</strong> se nella fretta dell&#x27;esame usi <code>ORDER BY num_validazioni_fake DESC LIMIT 1</code>, scrivi almeno un commento: <em>&quot;Nota: <code>LIMIT 1</code> restituisce un solo operatore anche in caso di pari merito&quot;</em>. Mostrare consapevolezza del limite vale sempre punti!</p>
+</blockquote>
+<h3 id="45-errori-tipici-vs-risposta-da-2020-punto-4">4.5 Errori tipici vs Risposta da 20/20 (Punto 4)</h3>
+<table><thead><tr>
+<th>Errore tipico</th>
+<th>Risposta da 20/20</th>
+</tr></thead><tbody>
+<tr>
+<td>Usare <code>LEFT JOIN</code> e poi mettere filtri sulla tabella destra nel <code>WHERE</code>.</td>
+<td>Mettere i filtri nella condizione <code>ON</code> o in una sottoquery in <code>LEFT JOIN</code>.</td>
+</tr>
+<tr>
+<td>Scrivere <code>COUNT(*)</code> insieme a <code>LEFT JOIN</code> (restituisce <code>1</code> al posto di <code>0</code>).</td>
+<td>Contare una colonna della tabella figlia: <code>COUNT(f.id_news)</code>.</td>
+</tr>
+<tr>
+<td>Scrivere <code>WHERE COUNT(*) &gt; 5</code> o dimenticare colonne nel <code>GROUP BY</code>.</td>
+<td>Usare <code>HAVING</code> per le funzioni di aggregazione e mettere nel <code>GROUP BY</code> tutte le colonne non aggregate della <code>SELECT</code>.</td>
+</tr>
+<tr>
+<td>Dimenticare la condizione di <code>JOIN</code> creando un prodotto cartesiano.</td>
+<td>Usare sempre la sintassi esplicita <code>JOIN ... ON pk = fk</code> (mai la virgola nel <code>FROM</code>).</td>
+</tr>
+</tbody></table>
+<h3 id="46-checklist-del-punto-4">4.6 Checklist del Punto 4</h3>
+<ul>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> Ho usato sempre <code>JOIN ... ON</code> espliciti e alias chiari (<code>t</code>, <code>n</code>, <code>e</code>, <code>m</code>, <code>esp</code>)?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> Dove la traccia dice <em>&quot;per ciascun...&quot;</em> o <em>&quot;per ogni...&quot;</em>, ho valutato <code>LEFT JOIN</code> + <code>COUNT(colonna_figlio)</code>?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> Nessuna funzione di aggregazione è finita nel <code>WHERE</code>?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> Ogni colonna non aggregata della <code>SELECT</code> compare nel <code>GROUP BY</code>?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> Nomi di tabelle e colonne coincidono con il Punto 2?</li>
+</ul>
+<p><em>(Per approfondire <code>JOIN</code>, <code>GROUP BY</code>, <code>HAVING</code>, <code>ANY</code>/<code>ALL</code>/<code>EXISTS</code> e funzioni su date, vedi Manuale Tecnico <code>§2.4</code>.)</em></p>
+<hr>
+<h2 id="5-punto-5--progetto-di-massima-dellapplicazione-web-e-risorse-hwsw">5. Punto 5 – Progetto di massima dell&#x27;applicazione Web e Risorse HW/SW</h2>
+<h3 id="51-cosa-chiede-la-commissione">5.1 Cosa chiede la commissione</h3>
+<p>Molti studenti sottovalutano il Punto 5 e scrivono 5 righe generiche (<em>&quot;Serve un server con un database e qualche pagina HTML&quot;</em>). È un errore grave: questo punto incide pesantemente su <strong>Competenze tecnico-professionali (6 punti)</strong> e <strong>Argomentazione tecnica (4 punti)</strong>, e dal 2025 richiede esplicitamente anche le <strong>risorse tecnologiche hardware e software idonee</strong>.</p>
+<h3 id="52-lo-schema-in-5-blocchi-per-una-risposta-impeccabile">5.2 Lo schema in 5 blocchi per una risposta impeccabile</h3>
+<p>Per non dimenticare nulla, organizza sempre la risposta al Punto 5 in <strong>5 sottosezioni titolate</strong> (vedi Manuale <code>§5.1</code> e <code>§5.2</code>):</p>
+<ol>
+<li>**Architettura logica (3 livelli / <em>3-tier</em>):**<br>- <strong>Livello di Presentazione (Client):</strong> browser su PC/tablet con HTML5 (struttura semantica) ed eventuale JavaScript per interazioni lato client (es. abilitare campi condizionali o chiamate asincrone <code>fetch</code>).<br>- <strong>Livello Applicativo (Web / Application Server):</strong> riceve le richieste HTTPS, gestisce sessioni e autorizzazioni, valida i dati, esegue la logica applicativa (PHP 8+) e genera la risposta (HTML o JSON).<br>- <strong>Livello Dati (Database Server):</strong> DBMS relazionale (MySQL 8+) che garantisce integrità, vincoli, transazioni ACID e persistenza.<br>- <em>(Extra apprezzato)</em>: un semplice schema a blocchi testuale del flusso <code>Client ↔ Web Server ↔ DBMS (+ Storage file)</code>.</li>
+<li>**Ruoli utente e matrice dei permessi (RBAC – <em>Role-Based Access Control</em>):**<br>- Una piccola tabella che elenca tutti gli attori del caso, se devono fare login e cosa possono vedere/fare.</li>
+<li><strong>Mappa funzionale delle pagine e dei flussi:</strong><br>- Elenca le pagine principali con il loro nome file coerente (es. <code>login.php</code>, <code>dashboard_junior.php</code>, <code>etichetta_news.php</code>, <code>valida_news.php</code>, <code>report.php</code>, <code>logout.php</code>) e descrivi in 1 riga cosa fa ciascuna.<br>- <em>Nota:</em> qui puoi descrivere l&#x27;organizzazione logica dell&#x27;interfaccia (menu, filtri, tabelle), senza scrivere codice CSS.</li>
+<li><strong>Sicurezza applicativa e dei dati (linee guida OWASP / QDR):</strong><br>- <strong>Trasporto:</strong> protocollo <strong>HTTPS (TLS 1.3)</strong> per cifrare credenziali e cookie di sessione in transito.<br>- <strong>Autenticazione e sessioni:</strong> password salvate solo come hash sicuro (<code>password_hash()</code> con bcrypt/Argon2), verifica con <code>password_verify()</code>, cookie di sessione <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code>, rigenerazione dell&#x27;ID al login (<code>session_regenerate_id(true)</code>).<br>- <strong>Autorizzazione:</strong> controllo lato server del ruolo su <strong>ogni</strong> pagina protetta (mai fidarsi solo del menu nascosto!).<br>- <strong>Difesa dagli attacchi Web:</strong> <em>Prepared Statements</em> contro <strong>SQL Injection</strong>, escape dell&#x27;output con <code>htmlspecialchars()</code> contro <strong>XSS</strong>, token anti-CSRF nei form sensibili e validazione di tutti gli input lato server.</li>
+<li><strong>Risorse tecnologiche Hardware e Software (dimensionate al caso):</strong><br>- <strong>Stack Software:</strong> SO server Linux LTS (es. Ubuntu Server), Web Server (Nginx o Apache), runtime PHP 8+, DBMS MySQL 8+ (engine InnoDB per transazioni e FK), strumenti di monitoraggio/log e backup automatici.<br>- <strong>Risorse Hardware e Infrastruttura:</strong> distingui se conviene un server dedicato/VPS o un&#x27;architettura Cloud scalabile; specifica CPU multi-core, RAM adeguata per cache DBMS e sessioni, dischi <strong>SSD/NVMe in RAID 1 o RAID 10</strong> (continuità + prestazioni), eventuale storage separato per file multimediali, firewall/reverse proxy, gruppo di continuità (UPS) e <strong>backup automatici</strong> (regola 3-2-1).</li>
+</ol>
+<hr>
+<h3 id="53-applicazione-al-filo-rosso-fake-news-2025--punto-5">5.3 Applicazione al Filo Rosso (Fake News 2025 – Punto 5)</h3>
+<h4 id="1-architettura-applicativa-a-3-livelli-3-tier">1. Architettura applicativa a 3 livelli (3-tier)</h4>
+<p>L&#x27;applicazione adotta un&#x27;architettura Web <strong>3-tier</strong> che separa interfaccia, logica di business e persistenza dei dati, facilitando manutenzione, sicurezza e scalabilità:</p>
+<pre><code class="lang-text">[Browser Client]  ──HTTPS (TLS 1.3)──&gt;  [Web/App Server: Nginx + PHP 8+]  ──SQL/PDO──&gt;  [DBMS: MySQL 8+ InnoDB]
+ (HTML5 + JS)                                         │
+                                                      └──&gt; [Object Storage / NAS per audio, video, immagini]</code></pre>
+<h4 id="2-ruoli-utente-e-matrice-dei-permessi-rbac">2. Ruoli utente e matrice dei permessi (RBAC)</h4>
+<table><thead><tr>
+<th>Ruolo</th>
+<th style="text-align: center;">Autenticazione</th>
+<th>Operazioni consentite</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Esperto Junior</strong></td>
+<td style="text-align: center;">Login obbligatorio</td>
+<td>Consulta l&#x27;elenco delle news con <code>stato_labeling = &#x27;non_etichettata&#x27;</code>, visualizza il contenuto completo (testo, allegati, commenti) e salva l&#x27;etichettatura <strong>provvisoria</strong>.</td>
+</tr>
+<tr>
+<td><strong>Esperto Senior</strong></td>
+<td style="text-align: center;">Login obbligatorio</td>
+<td>Visualizza le news con <code>stato_labeling = &#x27;provvisoria&#x27;</code> (vedendo anche la proposta del junior), conferma o corregge <code>Topic</code>, <code>Result</code>, <code>Motivazione</code> e <code>nota</code>, e salva la <strong>validazione finale</strong>. Consulta i report statistici.</td>
+</tr>
+<tr>
+<td><strong>Amministratore</strong></td>
+<td style="text-align: center;">Login obbligatorio</td>
+<td>Gestisce gli account degli esperti, i cataloghi (<code>TipologieFonti</code>, <code>Fonti</code>, <code>Topics</code>, <code>Motivazioni</code>), importa nuove news ed esporta il training dataset validato in formato CSV/JSON per la pipeline di Machine Learning.</td>
+</tr>
+</tbody></table>
+<h4 id="3-mappa-delle-pagine-principali">3. Mappa delle pagine principali</h4>
+<ul>
+<li><code>login.php</code> / <code>logout.php</code>: autenticazione degli esperti e gestione sicura della sessione.</li>
+<li><code>dashboard.php</code>: smista automaticamente l&#x27;utente autenticato alla coda di lavoro del proprio ruolo (<code>non_etichettata</code> per junior, <code>provvisoria</code> per senior).</li>
+<li><code>etichetta_news.php</code> + <code>salva_etichettatura.php</code>: visualizzazione completa di una news non ancora etichettata e salvataggio dell&#x27;etichettatura provvisoria (flusso junior).</li>
+<li><code>valida_news.php</code> + <code>salva_validazione.php</code>: revisione della proposta junior e salvataggio della validazione finale (flusso senior).</li>
+<li><code>report_topic.php</code> e <code>report_motivazioni.php</code>: statistiche sulle fake news per <code>Topic</code> e per <code>Motivazione</code> in un periodo scelto.</li>
+<li><code>admin_export.php</code>: area amministrativa per importazione news ed export del dataset validato in JSON/CSV.</li>
+</ul>
+<h4 id="4-misure-di-sicurezza">4. Misure di sicurezza</h4>
+<ul>
+<li>Connessioni cifrate tramite <strong>HTTPS (TLS 1.3)</strong> e gestione sessioni con cookie <code>HttpOnly</code>, <code>Secure</code> e <code>SameSite</code>.</li>
+<li>Password memorizzate esclusivamente tramite <code>password_hash()</code> (Argon2id/bcrypt) e rigenerazione dell&#x27;ID di sessione al login.</li>
+<li>Controllo rigoroso dei ruoli lato server (un junior non può invocare <code>salva_validazione.php</code> nemmeno digitando l&#x27;URL a mano).</li>
+<li>Tutte le query eseguite con <strong>Prepared Statements (PDO)</strong> contro SQL Injection; ogni campo proveniente dal DB o dall&#x27;utente mostrato in HTML protetto con <code>htmlspecialchars()</code> contro XSS; token CSRF nei moduli di salvataggio.</li>
+<li><strong>Integrità in concorrenza:</strong> il salvataggio dell&#x27;etichettatura usa una <strong>transazione ACID</strong> (con blocco sulla riga della news) per evitare che due esperti etichettino contemporaneamente la stessa news.</li>
+</ul>
+<h4 id="5-risorse-tecnologiche-hardware-e-software-idonee">5. Risorse tecnologiche Hardware e Software idonee</h4>
+<p>Poiché la piattaforma gestisce un <strong>grande training dataset</strong> di articoli (testi lunghi, commenti e file multimediali), serve un&#x27;infrastruttura affidabile e scalabile:</p>
+<ul>
+<li><strong>Risorse Software:</strong></li>
+<li class="sub-item">Sistema operativo server: <strong>Linux Ubuntu Server LTS</strong> (stabile, open-source, aggiornamenti di sicurezza a lungo termine).</li>
+<li class="sub-item">Web Server / Reverse Proxy: <strong>Nginx</strong> (oppure Apache HTTP Server) con certificato TLS (es. Let&#x27;s Encrypt).</li>
+<li class="sub-item">Linguaggio e librerie lato server: <strong>PHP 8+</strong> con estensione <strong>PDO</strong> (<code>pdo_mysql</code>).</li>
+<li class="sub-item">DBMS: <strong>MySQL 8+</strong> (oppure PostgreSQL) con motore transazionale <strong>InnoDB</strong> e indici su <code>stato_labeling</code>, <code>data_pubblicazione</code> e chiavi esterne.</li>
+<li class="sub-item">Lato client: qualsiasi browser moderno compatibile <strong>HTML5</strong> (con eventuale libreria JavaScript leggera, es. <em>Chart.js</em>, solo per i grafici statistici del punto 6b).</li>
+<li><strong>Risorse Hardware e Infrastruttura:</strong></li>
+<li class="sub-item"><strong>Architettura distribuita o Cloud (VPS/istanze separate):</strong> separazione tra nodo Web/Applicativo (es. 4–8 vCPU, 8–16 GB RAM) e nodo Database (es. 4–8 vCPU, 16–32 GB RAM per tenere in memoria gli indici), così da poter scalare indipendentemente al crescere degli esperti connessi.</li>
+<li class="sub-item"><strong>Storage veloce e ridondato:</strong> dischi <strong>SSD NVMe in RAID 10</strong> per il DBMS; <strong>Object Storage / NAS separato</strong> (es. S3-compatibile) per salvare audio, video e immagini delle news senza appesantire il database.</li>
+<li class="sub-item"><strong>Continuità e backup:</strong> firewall perimetrale (esposte solo porte <code>443</code> HTTPS, porta DB <code>3306</code> accessibile solo su rete privata), gruppo di continuità (<strong>UPS</strong>) se on-premise e <strong>backup automatici giornalieri</strong> con copia remota esterna (regola 3-2-1).</li>
+</ul>
+<h3 id="54-errori-tipici-vs-risposta-da-2020-punto-5">5.4 Errori tipici vs Risposta da 20/20 (Punto 5)</h3>
+<table><thead><tr>
+<th>Errore tipico</th>
+<th>Risposta da 20/20</th>
+</tr></thead><tbody>
+<tr>
+<td>Scrivere 4 righe vaghe: <em>&quot;Ci vuole un server potente e PHP con MySQL&quot;</em>.</td>
+<td>Strutturare i 5 blocchi: 3-tier, tabella ruoli, mappa pagine, sicurezza OWASP e dimensionamento HW/SW motivato.</td>
+</tr>
+<tr>
+<td>Parlare di hardware senza collegarlo al caso della traccia.</td>
+<td>Giustificare ogni scelta con il caso reale (es. <em>storage separato per i file multimediali</em>, <em>RAM per il grande training dataset</em>).</td>
+</tr>
+<tr>
+<td>Dimenticare la sicurezza o confondere HTTP con HTTPS.</td>
+<td>Citare concretamente TLS, <code>password_hash</code>, controllo ruoli lato server, Prepared Statements, XSS e transazioni.</td>
+</tr>
+</tbody></table>
+<h3 id="55-checklist-del-punto-5">5.5 Checklist del Punto 5</h3>
+<ul>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> Ho descritto l&#x27;architettura a 3 livelli e il flusso delle richieste?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> Ho elencato tutti i ruoli e i rispettivi permessi in una tabella chiara?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> Ho indicato la mappa delle pagine coerente con il codice che scriverò al Punto 6?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> Ho inserito le misure di sicurezza fondamentali (HTTPS, password, ruoli, SQL Injection, XSS)?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> Ho specificato in modo motivato sia le <strong>risorse software</strong> sia le <strong>risorse hardware</strong>?</li>
+</ul>
+<p><em>(Per approfondire 3-tier, HW/SW, cron/SMTP e componenti client, vedi Manuale Tecnico <code>§5.1–§5.4</code>.)</em></p>
+<hr>
+<h2 id="6-punto-6--codice-significativo-html5-senza-css--php-8-con-database">6. Punto 6 – Codice significativo (HTML5 senza CSS + PHP 8+ con database)</h2>
+<h3 id="61-perché-non-scrivere-css-allesame-di-informatica">6.1 Perché NON scrivere CSS all&#x27;esame di Informatica</h3>
+<blockquote>
+<p><strong>Regola pratica fondamentale:</strong> nella Seconda Prova scritta di Informatica <strong>non scrivere codice CSS</strong>.</p>
+<p>La griglia di valutazione ministeriale premia la progettazione del database, le query SQL, la logica applicativa client-server, l&#x27;interazione corretta con il DB e la sicurezza. Scrivere fogli di stile CSS fa perdere 15–20 minuti preziosi, sporca la leggibilità del foglio e <strong>non aggiunge punti</strong>.</p>
+<p>Usa invece <strong>HTML5 pulito e semantico</strong> (<code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;form&gt;</code>, <code>&lt;label&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;table&gt;</code>, <code>&lt;button&gt;</code>).</p>
+</blockquote>
+<h3 id="62-che-cosa-rende-significativo-il-codice-del-punto-6">6.2 Che cosa rende &quot;significativo&quot; il codice del Punto 6</h3>
+<p>La commissione non ti chiede di scrivere l&#x27;intero sito, ma <strong>una parte completa che lavori davvero dall&#x27;inizio alla fine</strong>. Un codice da 20/20 contiene sempre questi <strong>6 ingredienti</strong>:</p>
+<ol>
+<li><strong>Coerenza assoluta col DB:</strong> i nomi di tabelle e colonne nelle query PHP devono essere <strong>identici</strong> a quelli del Punto 2 e Punto 3.</li>
+<li><strong>Connessione pulita e riutilizzabile:</strong> un piccolo file <code>db.php</code> con <strong>PDO</strong> (con modalità eccezioni attiva) — oppure <code>mysqli</code> se usi MySQLi a scuola — richiamato con <code>require_once &#x27;db.php&#x27;;</code>.</li>
+<li><strong>Controllo di sessione e ruolo:</strong> se la pagina è riservata (es. esperto junior/senior), inizia sempre con <code>session_start();</code> e verifica <code>$_SESSION[&#x27;id_esperto&#x27;]</code> e <code>$_SESSION[&#x27;ruolo&#x27;]</code>.</li>
+<li><strong>Lato Client (HTML5 puro):</strong> un <code>&lt;form&gt;</code> completo con <code>method</code> corretto (<code>POST</code> quando invii/salvi dati o credenziali; <code>GET</code> per filtri di ricerca condivisibili), <code>action</code> esplicito, <code>&lt;label for=&quot;...&quot;&gt;</code> e attributi di validazione HTML5 (<code>required</code>, <code>type=&quot;date&quot;</code>, <code>min</code>, <code>max</code>, <code>maxlength</code>).</li>
+<li><strong>Lato Server (PHP 8+ sicuro):</strong><br>- leggi i dati con l&#x27;operatore <code>??</code> (<code>$_POST[&#x27;campo&#x27;] ?? &#x27;&#x27;</code>) e validali <strong>sempre lato server</strong>;<br>- esegui <strong>sempre query parametriche (Prepared Statements)</strong> (<code>$stmt = $pdo-&gt;prepare(...); $stmt-&gt;execute([...]);</code>);<br>- usa una <strong>transazione</strong> (<code>beginTransaction()</code>, <code>commit()</code>, <code>rollBack()</code>) quando devi fare 2 modifiche collegate (es. inserire un&#x27;etichettatura e aggiornare lo stato della news);<br>- proteggi ogni dato stampato in pagina con <strong><code>htmlspecialchars($valore, ENT_QUOTES, &#x27;UTF-8&#x27;)</code></strong> (contro XSS).</li>
+<li><strong>Gestione degli errori:</strong> blocco <code>try { ... } catch (PDOException $e) { ... }</code> con messaggi puliti per l&#x27;utente (senza stampare password o dettagli interni del server).</li>
+</ol>
+<blockquote>
+<p><strong>Nota su PDO e MySQLi:</strong> in questa guida usiamo <strong>PDO</strong> perché è pulito, portabile e standard in PHP 8+. Se a scuola usi <strong>MySQLi</strong>, la logica è identica: sostituisci <code>$pdo-&gt;prepare()</code> + <code>$stmt-&gt;execute([...])</code> con <code>$conn-&gt;prepare()</code> + <code>$stmt-&gt;bind_param(...)</code> + <code>$stmt-&gt;execute()</code> (vedi Manuale Tecnico <code>§4.4</code>).</p>
+</blockquote>
+<hr>
+<h3 id="63-applicazione-al-filo-rosso-fake-news-2025--punto-6">6.3 Applicazione al Filo Rosso (Fake News 2025 – Punto 6)</h3>
+<p>Nella traccia 2025 lo studente poteva scegliere tra 3 funzionalità (<code>6a</code>, <code>6b</code>, <code>6c</code>). Qui sotto vediamo <strong>entrambi i grandi schemi d&#x27;esame</strong> così sei pronto a qualsiasi traccia:</p>
+<ul>
+<li><strong>Schema A (Scrittura/Inserimento con form + transazione):</strong> svolgimento completo del punto <strong>6a</strong> (<em>presentazione di una news non ancora etichettata all&#x27;esperto junior e salvataggio dell&#x27;etichettatura provvisoria</em>).</li>
+<li><strong>Schema B (Ricerca/Report con filtri e tabella risultati):</strong> svolgimento essenziale del punto <strong>6c</strong> (<em>scelta di un <code>Topic</code> e di un periodo + conteggio delle fake news per motivazione</em>).</li>
+</ul>
+<p><em>(All&#x27;esame ne sceglierai ovviamente <strong>uno solo</strong>, quello più chiaro per te!)</em></p>
+<h4 id="file-condiviso-dbphp-connessione-pdo">File condiviso: <code>db.php</code> (connessione PDO)</h4>
+<pre><code class="lang-php">&lt;?php
+// db.php – Connessione centralizzata al database tramite PDO
+$dsn  = &#x27;mysql:host=localhost;dbname=fakenews_db;charset=utf8mb4&#x27;;
+$user = &#x27;app_user&#x27;;
+$pass = &#x27;password_sicura&#x27;;
+
+$opzioni = [
+    PDO::ATTR_ERRMODE            =&gt; PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE =&gt; PDO::FETCH_ASSOC,
+    PDO::ATTR_EMULATE_PREPARES   =&gt; false,
+];
+
+$pdo = new PDO($dsn, $user, $pass, $opzioni);</code></pre>
+<hr>
+<h4 id="schema-a-scrittura-su-db--punto-6a-etichetta_newsphp-e-salva_etichettaturaphp">Schema A (Scrittura su DB – Punto 6a): <code>etichetta_news.php</code> e <code>salva_etichettatura.php</code></h4>
+<p><strong>1. Pagina client + lettura dati dal DB (<code>etichetta_news.php</code> – HTML5 puro, zero CSS):</strong></p>
+<pre><code class="lang-php">&lt;?php
+// etichetta_news.php – Mostra all&#x27;esperto junior 1 news non ancora etichettata
+session_start();
+require_once &#x27;db.php&#x27;;
+
+// 1. Controllo autenticazione e ruolo (solo esperti junior)
+if (!isset($_SESSION[&#x27;id_esperto&#x27;]) || $_SESSION[&#x27;ruolo&#x27;] !== &#x27;junior&#x27;) {
+    http_response_code(403);
+    exit(&#x27;Accesso riservato agli esperti junior.&#x27;);
+}
+
+// 2. Lettura dell&#x27;id_news richiesto via GET (validato come intero positivo)
+$idNews = filter_input(INPUT_GET, &#x27;id_news&#x27;, FILTER_VALIDATE_INT);
+if (!$idNews || $idNews &lt;= 0) {
+    exit(&#x27;Identificativo news non valido.&#x27;);
+}
+
+// 3. Recupero dei dati della news e della sua fonte (solo se non ancora etichettata)
+$sqlNews = &quot;SELECT n.id_news, n.url, n.data_pubblicazione, n.titolo, n.autore, n.testo,
+                   f.nome_dominio AS fonte, tf.nome AS tipologia_fonte
+            FROM News n
+            JOIN Fonti f ON n.id_fonte = f.id_fonte
+            JOIN TipologieFonti tf ON f.id_tipologia = tf.id_tipologia
+            WHERE n.id_news = ? AND n.stato_labeling = &#x27;non_etichettata&#x27;&quot;;
+$stmt = $pdo-&gt;prepare($sqlNews);
+$stmt-&gt;execute([$idNews]);
+$news = $stmt-&gt;fetch();
+
+if (!$news) {
+    exit(&#x27;News non trovata oppure già etichettata.&#x27;);
+}
+
+// 4. Recupero allegati multimediali e commenti associati
+$stmtMedia = $pdo-&gt;prepare(&quot;SELECT tipo, url_risorsa FROM ContenutiMultimediali WHERE id_news = ?&quot;);
+$stmtMedia-&gt;execute([$idNews]);
+$mediaList = $stmtMedia-&gt;fetchAll();
+
+$stmtComm = $pdo-&gt;prepare(&quot;SELECT autore_commento, data_ora, testo FROM Commenti WHERE id_news = ? ORDER BY data_ora ASC&quot;);
+$stmtComm-&gt;execute([$idNews]);
+$commenti = $stmtComm-&gt;fetchAll();
+
+// 5. Recupero cataloghi Topic e Motivazioni per popolare le select del form
+$topics      = $pdo-&gt;query(&quot;SELECT id_topic, nome FROM Topics ORDER BY nome&quot;)-&gt;fetchAll();
+$motivazioni = $pdo-&gt;query(&quot;SELECT id_motivazione, descrizione FROM Motivazioni ORDER BY descrizione&quot;)-&gt;fetchAll();
+
+function e(?string $testo): string {
+    return htmlspecialchars($testo ?? &#x27;&#x27;, ENT_QUOTES, &#x27;UTF-8&#x27;);
+}
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;it&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Etichettatura provvisoria news&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Etichettatura provvisoria – News #&lt;?= (int)$news[&#x27;id_news&#x27;] ?&gt;&lt;/h1&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;article&gt;
+      &lt;h2&gt;&lt;?= e($news[&#x27;titolo&#x27;] ?: &#x27;(Nessun titolo)&#x27;) ?&gt;&lt;/h2&gt;
+      &lt;p&gt;&lt;strong&gt;Fonte:&lt;/strong&gt; &lt;?= e($news[&#x27;fonte&#x27;]) ?&gt; (&lt;?= e($news[&#x27;tipologia_fonte&#x27;]) ?&gt;)&lt;/p&gt;
+      &lt;p&gt;&lt;strong&gt;Autore:&lt;/strong&gt; &lt;?= e($news[&#x27;autore&#x27;] ?: &#x27;Non disponibile&#x27;) ?&gt;&lt;/p&gt;
+      &lt;p&gt;&lt;strong&gt;Data pubblicazione:&lt;/strong&gt; &lt;?= e($news[&#x27;data_pubblicazione&#x27;]) ?&gt;&lt;/p&gt;
+      &lt;p&gt;&lt;strong&gt;URL:&lt;/strong&gt; &lt;a href=&quot;&lt;?= e($news[&#x27;url&#x27;]) ?&gt;&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;?= e($news[&#x27;url&#x27;]) ?&gt;&lt;/a&gt;&lt;/p&gt;
+      &lt;section&gt;
+        &lt;h3&gt;Contenuto testuale&lt;/h3&gt;
+        &lt;p&gt;&lt;?= nl2br(e($news[&#x27;testo&#x27;])) ?&gt;&lt;/p&gt;
+      &lt;/section&gt;
+
+      &lt;?php if ($mediaList): ?&gt;
+      &lt;section&gt;
+        &lt;h3&gt;Contenuti multimediali&lt;/h3&gt;
+        &lt;ul&gt;
+          &lt;?php foreach ($mediaList as $m): ?&gt;
+            &lt;li&gt;[&lt;?= e($m[&#x27;tipo&#x27;]) ?&gt;] &lt;a href=&quot;&lt;?= e($m[&#x27;url_risorsa&#x27;]) ?&gt;&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;?= e($m[&#x27;url_risorsa&#x27;]) ?&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;?php endforeach; ?&gt;
+        &lt;/ul&gt;
+      &lt;/section&gt;
+      &lt;?php endif; ?&gt;
+
+      &lt;?php if ($commenti): ?&gt;
+      &lt;section&gt;
+        &lt;h3&gt;Commenti associati&lt;/h3&gt;
+        &lt;ul&gt;
+          &lt;?php foreach ($commenti as $c): ?&gt;
+            &lt;li&gt;&lt;strong&gt;&lt;?= e($c[&#x27;autore_commento&#x27;]) ?&gt;&lt;/strong&gt; (&lt;?= e($c[&#x27;data_ora&#x27;]) ?&gt;): &lt;?= e($c[&#x27;testo&#x27;]) ?&gt;&lt;/li&gt;
+          &lt;?php endforeach; ?&gt;
+        &lt;/ul&gt;
+      &lt;/section&gt;
+      &lt;?php endif; ?&gt;
+    &lt;/article&gt;
+
+    &lt;section&gt;
+      &lt;h2&gt;Assegna etichettatura provvisoria&lt;/h2&gt;
+      &lt;form action=&quot;salva_etichettatura.php&quot; method=&quot;POST&quot;&gt;
+        &lt;input type=&quot;hidden&quot; name=&quot;id_news&quot; value=&quot;&lt;?= (int)$news[&#x27;id_news&#x27;] ?&gt;&quot;&gt;
+
+        &lt;p&gt;
+          &lt;label for=&quot;id_topic&quot;&gt;Argomento (Topic):&lt;/label&gt;
+          &lt;select id=&quot;id_topic&quot; name=&quot;id_topic&quot; required&gt;
+            &lt;option value=&quot;&quot;&gt;-- Seleziona un argomento --&lt;/option&gt;
+            &lt;?php foreach ($topics as $t): ?&gt;
+              &lt;option value=&quot;&lt;?= (int)$t[&#x27;id_topic&#x27;] ?&gt;&quot;&gt;&lt;?= e($t[&#x27;nome&#x27;]) ?&gt;&lt;/option&gt;
+            &lt;?php endforeach; ?&gt;
+          &lt;/select&gt;
+        &lt;/p&gt;
+
+        &lt;p&gt;
+          &lt;label for=&quot;result&quot;&gt;Esito classificazione (Result):&lt;/label&gt;
+          &lt;select id=&quot;result&quot; name=&quot;result&quot; required&gt;
+            &lt;option value=&quot;&quot;&gt;-- Seleziona esito --&lt;/option&gt;
+            &lt;option value=&quot;Vera&quot;&gt;Vera&lt;/option&gt;
+            &lt;option value=&quot;Dubbia&quot;&gt;Dubbia&lt;/option&gt;
+            &lt;option value=&quot;Fake&quot;&gt;Fake&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/p&gt;
+
+        &lt;p&gt;
+          &lt;label for=&quot;id_motivazione&quot;&gt;Motivazione (obbligatoria solo se Fake):&lt;/label&gt;
+          &lt;select id=&quot;id_motivazione&quot; name=&quot;id_motivazione&quot;&gt;
+            &lt;option value=&quot;&quot;&gt;-- Nessuna motivazione --&lt;/option&gt;
+            &lt;?php foreach ($motivazioni as $mot): ?&gt;
+              &lt;option value=&quot;&lt;?= (int)$mot[&#x27;id_motivazione&#x27;] ?&gt;&quot;&gt;&lt;?= e($mot[&#x27;descrizione&#x27;]) ?&gt;&lt;/option&gt;
+            &lt;?php endforeach; ?&gt;
+          &lt;/select&gt;
+        &lt;/p&gt;
+
+        &lt;p&gt;
+          &lt;label for=&quot;nota&quot;&gt;Nota di supporto (facoltativa):&lt;/label&gt;&lt;br&gt;
+          &lt;textarea id=&quot;nota&quot; name=&quot;nota&quot; rows=&quot;4&quot; cols=&quot;60&quot;&gt;&lt;/textarea&gt;
+        &lt;/p&gt;
+
+        &lt;button type=&quot;submit&quot;&gt;Salva etichettatura provvisoria&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p><strong>2. Elaborazione sicura lato server con transazione (<code>salva_etichettatura.php</code>):</strong></p>
+<pre><code class="lang-php">&lt;?php
+// salva_etichettatura.php – Valida i dati e salva in transazione atomica
+session_start();
+require_once &#x27;db.php&#x27;;
+
+if ($_SERVER[&#x27;REQUEST_METHOD&#x27;] !== &#x27;POST&#x27;) {
+    http_response_code(405);
+    exit(&#x27;Metodo non consentito.&#x27;);
+}
+
+if (!isset($_SESSION[&#x27;id_esperto&#x27;]) || $_SESSION[&#x27;ruolo&#x27;] !== &#x27;junior&#x27;) {
+    http_response_code(403);
+    exit(&#x27;Accesso non autorizzato.&#x27;);
+}
+
+// 1. Lettura e validazione input lato server
+$idNews        = filter_input(INPUT_POST, &#x27;id_news&#x27;, FILTER_VALIDATE_INT);
+$idTopic       = filter_input(INPUT_POST, &#x27;id_topic&#x27;, FILTER_VALIDATE_INT);
+$result        = $_POST[&#x27;result&#x27;] ?? &#x27;&#x27;;
+$idMotivazione = filter_input(INPUT_POST, &#x27;id_motivazione&#x27;, FILTER_VALIDATE_INT);
+$nota          = trim($_POST[&#x27;nota&#x27;] ?? &#x27;&#x27;);
+
+$esitiAmmessi = [&#x27;Fake&#x27;, &#x27;Vera&#x27;, &#x27;Dubbia&#x27;];
+if (!$idNews || !$idTopic || !in_array($result, $esitiAmmessi, true)) {
+    exit(&#x27;Dati mancanti o non validi.&#x27;);
+}
+
+// Controllo della regola di dominio: motivazione obbligatoria se e solo se Fake
+if ($result === &#x27;Fake&#x27;) {
+    if (!$idMotivazione) {
+        exit(&#x27;Per una news classificata come Fake è obbligatorio scegliere una motivazione.&#x27;);
+    }
+} else {
+    $idMotivazione = null;
+}
+
+try {
+    // 2. Transazione atomica: blocca la news, inserisce l&#x27;etichettatura, aggiorna lo stato
+    $pdo-&gt;beginTransaction();
+
+    // Verifica e blocco pessimistico per evitare doppie etichettature concorrenti
+    $stmtCheck = $pdo-&gt;prepare(
+        &quot;SELECT stato_labeling FROM News WHERE id_news = ? FOR UPDATE&quot;
+    );
+    $stmtCheck-&gt;execute([$idNews]);
+    $statoAttuale = $stmtCheck-&gt;fetchColumn();
+
+    if ($statoAttuale !== &#x27;non_etichettata&#x27;) {
+        $pdo-&gt;rollBack();
+        exit(&#x27;La news è già stata presa in carico da un altro operatore.&#x27;);
+    }
+
+    // Inserimento etichettatura provvisoria
+    $stmtIns = $pdo-&gt;prepare(
+        &quot;INSERT INTO Etichettature (fase, result, nota, id_news, id_esperto, id_topic, id_motivazione)
+         VALUES (&#x27;provvisoria&#x27;, ?, ?, ?, ?, ?, ?)&quot;
+    );
+    $stmtIns-&gt;execute([
+        $result,
+        $nota !== &#x27;&#x27; ? $nota : null,
+        $idNews,
+        (int)$_SESSION[&#x27;id_esperto&#x27;],
+        $idTopic,
+        $idMotivazione
+    ]);
+
+    // Aggiornamento dello stato sulla tabella News
+    $stmtUpd = $pdo-&gt;prepare(
+        &quot;UPDATE News SET stato_labeling = &#x27;provvisoria&#x27; WHERE id_news = ?&quot;
+    );
+    $stmtUpd-&gt;execute([$idNews]);
+
+    $pdo-&gt;commit();
+    header(&#x27;Location: dashboard.php?esito=ok&#x27;);
+    exit;
+} catch (PDOException $e) {
+    if ($pdo-&gt;inTransaction()) {
+        $pdo-&gt;rollBack();
+    }
+    http_response_code(500);
+    exit(&#x27;Errore durante il salvataggio dei dati.&#x27;);
+}</code></pre>
+<hr>
+<h4 id="schema-b-ricerca-e-report--punto-6c-report_motivazioniphp">Schema B (Ricerca e Report – Punto 6c): <code>report_motivazioni.php</code></h4>
+<p>Questo secondo modello ti mostra come strutturare in modo pulito e veloce una pagina di <strong>ricerca/report</strong> (molto frequente al Punto 6 quando vuoi riutilizzare una query già scritta al Punto 4):</p>
+<pre><code class="lang-php">&lt;?php
+// report_motivazioni.php – Form di filtro + tabella risultati (HTML5 puro, zero CSS)
+session_start();
+require_once &#x27;db.php&#x27;;
+
+if (!isset($_SESSION[&#x27;id_esperto&#x27;])) {
+    http_response_code(403);
+    exit(&#x27;Effettua il login per accedere ai report.&#x27;);
+}
+
+function e(?string $testo): string {
+    return htmlspecialchars($testo ?? &#x27;&#x27;, ENT_QUOTES, &#x27;UTF-8&#x27;);
+}
+
+$topics     = $pdo-&gt;query(&quot;SELECT id_topic, nome FROM Topics ORDER BY nome&quot;)-&gt;fetchAll();
+$idTopic    = filter_input(INPUT_GET, &#x27;id_topic&#x27;, FILTER_VALIDATE_INT);
+$dataInizio = $_GET[&#x27;data_inizio&#x27;] ?? &#x27;&#x27;;
+$dataFine   = $_GET[&#x27;data_fine&#x27;] ?? &#x27;&#x27;;
+$risultati  = [];
+$errore     = &#x27;&#x27;;
+
+if ($idTopic &amp;&amp; $dataInizio !== &#x27;&#x27; &amp;&amp; $dataFine !== &#x27;&#x27;) {
+    if ($dataInizio &gt; $dataFine) {
+        $errore = &#x27;La data di inizio non può essere successiva alla data di fine.&#x27;;
+    } else {
+        // Stessa logica della Query 4c con LEFT JOIN su sottoquery per mostrare anche gli zeri
+        $sql = &quot;SELECT m.descrizione AS motivazione, COUNT(f.id_news) AS num_fake
+                FROM Motivazioni m
+                LEFT JOIN (
+                    SELECT e.id_motivazione, e.id_news
+                    FROM Etichettature e
+                    JOIN News n ON e.id_news = n.id_news
+                    WHERE e.fase = &#x27;validata&#x27;
+                      AND e.result = &#x27;Fake&#x27;
+                      AND e.id_topic = ?
+                      AND n.data_pubblicazione BETWEEN ? AND ?
+                ) AS f ON f.id_motivazione = m.id_motivazione
+                GROUP BY m.id_motivazione, m.descrizione
+                ORDER BY num_fake DESC, m.descrizione ASC&quot;;
+        $stmt = $pdo-&gt;prepare($sql);
+        $stmt-&gt;execute([$idTopic, $dataInizio, $dataFine]);
+        $risultati = $stmt-&gt;fetchAll();
+    }
+}
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;it&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Report Fake News per motivazione&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Fake News per motivazione&lt;/h1&gt;
+
+    &lt;form action=&quot;report_motivazioni.php&quot; method=&quot;GET&quot;&gt;
+      &lt;p&gt;
+        &lt;label for=&quot;id_topic&quot;&gt;Argomento (Topic):&lt;/label&gt;
+        &lt;select id=&quot;id_topic&quot; name=&quot;id_topic&quot; required&gt;
+          &lt;option value=&quot;&quot;&gt;-- Scegli un argomento --&lt;/option&gt;
+          &lt;?php foreach ($topics as $t): ?&gt;
+            &lt;option value=&quot;&lt;?= (int)$t[&#x27;id_topic&#x27;] ?&gt;&quot; &lt;?= ($idTopic === (int)$t[&#x27;id_topic&#x27;]) ? &#x27;selected&#x27; : &#x27;&#x27; ?&gt;&gt;
+              &lt;?= e($t[&#x27;nome&#x27;]) ?&gt;
+            &lt;/option&gt;
+          &lt;?php endforeach; ?&gt;
+        &lt;/select&gt;
+      &lt;/p&gt;
+      &lt;p&gt;
+        &lt;label for=&quot;data_inizio&quot;&gt;Dal:&lt;/label&gt;
+        &lt;input type=&quot;date&quot; id=&quot;data_inizio&quot; name=&quot;data_inizio&quot; value=&quot;&lt;?= e($dataInizio) ?&gt;&quot; required&gt;
+        &lt;label for=&quot;data_fine&quot;&gt;Al:&lt;/label&gt;
+        &lt;input type=&quot;date&quot; id=&quot;data_fine&quot; name=&quot;data_fine&quot; value=&quot;&lt;?= e($dataFine) ?&gt;&quot; required&gt;
+      &lt;/p&gt;
+      &lt;button type=&quot;submit&quot;&gt;Mostra report&lt;/button&gt;
+    &lt;/form&gt;
+
+    &lt;?php if ($errore !== &#x27;&#x27;): ?&gt;
+      &lt;p&gt;&lt;strong&gt;Errore:&lt;/strong&gt; &lt;?= e($errore) ?&gt;&lt;/p&gt;
+    &lt;?php elseif ($risultati): ?&gt;
+      &lt;table border=&quot;1&quot;&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;
+            &lt;th&gt;Motivazione&lt;/th&gt;
+            &lt;th&gt;Numero news Fake&lt;/th&gt;
+          &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+          &lt;?php foreach ($risultati as $r): ?&gt;
+            &lt;tr&gt;
+              &lt;td&gt;&lt;?= e($r[&#x27;motivazione&#x27;]) ?&gt;&lt;/td&gt;
+              &lt;td&gt;&lt;?= (int)$r[&#x27;num_fake&#x27;] ?&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+          &lt;?php endforeach; ?&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;?php endif; ?&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<h3 id="64-errori-tipici-vs-risposta-da-2020-punto-6">6.4 Errori tipici vs Risposta da 20/20 (Punto 6)</h3>
+<table><thead><tr>
+<th>Errore tipico</th>
+<th>Risposta da 20/20</th>
+</tr></thead><tbody>
+<tr>
+<td>Perdere tempo a scrivere decine di righe di CSS.</td>
+<td>Scrivere <strong>solo HTML5 semantico pulito</strong> e investire il tempo su logica PHP, query e sicurezza.</td>
+</tr>
+<tr>
+<td>Concatenare variabili nella query (<code>&quot;WHERE id = &quot; . $_POST[&#x27;id&#x27;]</code>).</td>
+<td>Usare <strong>sempre</strong> Prepared Statements (<code>prepare</code> + <code>execute</code> con <code>?</code>).</td>
+</tr>
+<tr>
+<td>Stampare <code>$r[&#x27;titolo&#x27;]</code> direttamente con <code>echo</code> senza protezione.</td>
+<td>Passare sempre per <code>htmlspecialchars($val, ENT_QUOTES, &#x27;UTF-8&#x27;)</code>.</td>
+</tr>
+<tr>
+<td>Usare <code>$_POST[&#x27;campo&#x27;]</code> senza controllare sessione, ruolo né validità.</td>
+<td>Controllare <code>$_SESSION</code>, verificare il ruolo e validare ogni input lato server.</td>
+</tr>
+<tr>
+<td>Usare nomi di tabelle/colonne diversi da quelli del Punto 2.</td>
+<td>Tenere accanto il foglio del Punto 2 mentre scrivi le query nel PHP.</td>
+</tr>
+</tbody></table>
+<h3 id="65-checklist-del-punto-6">6.5 Checklist del Punto 6</h3>
+<ul>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> Ho scritto sia il lato client (HTML5 pulito, senza CSS) sia il lato server (PHP)?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> Tutte le query usano Prepared Statements (nessuna concatenazione di input utente)?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> Ho verificato sessione e ruolo utente all&#x27;inizio delle pagine protette?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> Ogni dato stampato in HTML passa da <code>htmlspecialchars()</code>?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> Se eseguo 2 operazioni collegate di scrittura, le ho racchiuse in una transazione?</li>
+</ul>
+<p><em>(Per approfondire HTML5, form, sessioni, PDO/MySQLi e sicurezza, vedi Manuale Tecnico <code>§3.1–§3.3</code> e <code>§4.3–§4.5</code>.)</em></p>
+<hr>
+<h2 id="7-il-filo-rosso-della-coerenza-revisione-finale-in-10-minuti">7. Il Filo Rosso della Coerenza: revisione finale in 10 minuti</h2>
+<p>Negli ultimi <strong>10–15 minuti</strong> prima di consegnare, non riscrivere da capo: fai invece questi <strong>6 controlli incrociati</strong>. È il modo più efficace per salvare 2 o 3 punti sull&#x27;Indicatore 3 (Completezza e Coerenza):</p>
+<ol>
+<li><strong>E-R ↔ Schema Logico:</strong> ogni entità del diagramma è diventata una tabella? Ogni associazione <code>N:M</code> ha la sua tabella ponte? Ogni <code>1:N</code> ha la FK sul lato giusto?</li>
+<li><strong>Schema Logico ↔ DDL:</strong> i nomi delle tabelle e delle colonne nelle <code>CREATE TABLE</code> sono identici allo schema logico? I tipi di dato e i vincoli <code>NULL</code>/<code>NOT NULL</code> combaciano?</li>
+<li><strong>Schema Logico ↔ Query SQL:</strong> tutte le colonne citate nelle <code>SELECT</code>, <code>WHERE</code>, <code>ON</code> e <code>GROUP BY</code> esistono davvero nello schema logico con lo stesso identico nome?</li>
+<li><strong>Query SQL ↔ Consegna:</strong> rileggi parola per parola le richieste <code>4a, 4b, 4c, 4d</code>. Hai rispettato l&#x27;ordinamento richiesto? Hai filtrato il periodo giusto? Hai incluso gli zeri se chiede <em>&quot;per ogni...&quot;</em>?</li>
+<li><strong>Punto 5 ↔ Punto 6:</strong> i nomi dei file e i ruoli descritti nel progetto di massima corrispondono a quelli usati nel codice PHP?</li>
+<li><strong>Pulizia del foglio:</strong> ogni sezione ha un titolo ben visibile (<code>Punto 1</code>, <code>Punto 2</code>, ..., <code>Punto 6</code>), le legende sono chiare e non ci sono parentesi aperte o <code>;</code> dimenticati nel codice SQL/PHP?</li>
+</ol>
+<hr>
+<h2 id="8-sintesi-finale-per-ripasso-e-consultazione-rapida" class="page-break-before">8. Sintesi Finale per Ripasso e Consultazione Rapida</h2>
+<p>Usa questa sezione finale come <strong>scheda tascabile</strong> per ripassare il giorno prima della prova o durante le simulazioni in classe.</p>
+<h3 id="81-mappa-lampo-del-tempo-6-ore">8.1 Mappa lampo del tempo (6 ore)</h3>
+<ul>
+<li><strong>0:00 – 0:20 (20&#x27;)</strong> → Lettura completa (Prima + Seconda Parte) e sottolineatura di entità, verbi, vincoli, ruoli.</li>
+<li><strong>0:20 – 1:05 (45&#x27;)</strong> → <strong>Punto 1:</strong> Analisi + 5–6 ipotesi motivate + Schema E-R con <code>(min, max)</code>.</li>
+<li><strong>1:05 – 1:30 (25&#x27;)</strong> → <strong>Punto 2:</strong> Legenda + Schema Logico Relazionale + verifica 3FN.</li>
+<li><strong>1:30 – 1:55 (25&#x27;)</strong> → <strong>Punto 3:</strong> DDL SQL di 3–4 tabelle padre→figlio (<code>PK</code>, <code>FK</code>, <code>ON DELETE</code>, <code>UNIQUE</code>, <code>ENUM</code>/<code>CHECK</code>).</li>
+<li><strong>1:55 – 2:40 (45&#x27;)</strong> → <strong>Punto 4:</strong> Le 3–4 query SQL (occhio a <code>LEFT JOIN</code>, date, <code>HAVING</code> e massimi).</li>
+<li><strong>2:40 – 3:15 (35&#x27;)</strong> → <strong>Punto 5:</strong> 3-tier + Tabella ruoli + Mappa pagine + Sicurezza + Risorse HW/SW.</li>
+<li><strong>3:15 – 4:00 (45&#x27;)</strong> → <strong>Punto 6:</strong> Codice HTML5 (senza CSS) + PHP 8+ (PDO/MySQLi, sessioni, <code>htmlspecialchars</code>).</li>
+<li><strong>4:00 – 5:30 (90&#x27;)</strong> → <strong>Seconda Parte:</strong> 2 quesiti scelti tra i 4 proposti (~45&#x27; ciascuno).</li>
+<li><strong>5:30 – 6:00 (30&#x27;)</strong> → <strong>Revisione incrociata</strong> del Filo Rosso e rifinitura finale.</li>
+</ul>
+<h3 id="82-tabella-sinottica-dei-6-punti-della-prima-parte">8.2 Tabella sinottica dei 6 punti della Prima Parte</h3>
+<table><thead><tr>
+<th>Punto</th>
+<th>Cosa scrivere sempre</th>
+<th>Trappola n. 1 da evitare</th>
+<th style="text-align: center;">Rimando Manuale</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>1. Analisi + E-R</strong></td>
+<td>Obiettivo, 5–6 ipotesi motivate, E-R con <code>(min, max)</code> su entrambi i lati, nota su eventuali ridondanze/ISA.</td>
+<td>Dimenticare i minimi <code>(0/1)</code> o mettere attributi multivalore dentro un&#x27;entità.</td>
+<td style="text-align: center;"><code>§1.1</code>, <code>§1.2</code>, <code>§1.5</code></td>
+</tr>
+<tr>
+<td><strong>2. Schema Logico</strong></td>
+<td>Legenda PK/FK, tutte le tabelle con FK esplicitate, vincoli <code>UNIQUE</code>/<code>NULL</code>, conferma 3FN.</td>
+<td>Mettere la FK sul lato sbagliato della <code>1:N</code> o cambiare i nomi dall&#x27;E-R.</td>
+<td style="text-align: center;"><code>§1.3</code>, <code>§1.4</code></td>
+</tr>
+<tr>
+<td><strong>3. DDL SQL</strong></td>
+<td>Motivazione scelta + 3–4 tabelle collegate in ordine padre→figlio con <code>FK</code>, <code>ON DELETE/UPDATE</code>, <code>UNIQUE</code>, <code>CHECK</code>/<code>ENUM</code>.</td>
+<td>Scegliere tabelle isolate senza FK o usare <code>FLOAT</code> per soldi / <code>VARCHAR</code> per date.</td>
+<td style="text-align: center;"><code>§2.1</code>, <code>§2.2</code></td>
+</tr>
+<tr>
+<td><strong>4. Query SQL</strong></td>
+<td>Breve commento + <code>JOIN ... ON</code> espliciti, alias chiari, gestione date/intervalli, <code>HAVING</code> per aggregati, gestione pari merito sul massimo.</td>
+<td>Mettere un filtro della tabella destra nel <code>WHERE</code> dopo un <code>LEFT JOIN</code> (cancella gli zeri!).</td>
+<td style="text-align: center;"><code>§2.4</code></td>
+</tr>
+<tr>
+<td><strong>5. Progetto Web + HW/SW</strong></td>
+<td>5 blocchi: 3-tier, tabella ruoli RBAC, mappa pagine, sicurezza OWASP, risorse HW e SW dimensionate al caso.</td>
+<td>Risposte vaghe senza sicurezza né motivazione dell&#x27;hardware/software.</td>
+<td style="text-align: center;"><code>§5.1</code>, <code>§5.2</code>, <code>§5.4</code></td>
+</tr>
+<tr>
+<td><strong>6. Codice Client + Server</strong></td>
+<td><code>db.php</code> + HTML5 semantico (<strong>NO CSS</strong>) + PHP 8+ con sessione/ruolo, validazione server, Prepared Statements, transazione se serve, <code>htmlspecialchars()</code>.</td>
+<td>Scrivere CSS inutile, concatenare SQL (SQL Injection) o usare nomi diversi dal Punto 2.</td>
+<td style="text-align: center;"><code>§3.1–§3.3</code>, <code>§4.3–§4.5</code></td>
+</tr>
+</tbody></table>
+<h3 id="83-formulario-delle-scelte-e-motivazioni-chiave-per-lindicatore-4">8.3 Formulario delle scelte e motivazioni chiave (per l&#x27;Indicatore 4)</h3>
+<p>Tieni a mente queste <strong>frasi tecniche pronte</strong> per spiegare bene le tue scelte progettuali:</p>
+<ul>
+<li><strong>Chiave surrogata:</strong> <em>&quot;Si adotta una chiave primaria surrogata numerica (<code>AUTO_INCREMENT</code>) per garantire stabilità, semplicità nei <code>JOIN</code> e assenza di dipendenza da dati naturali modificabili.&quot;</em></li>
+<li><strong>File multimediali:</strong> <em>&quot;I file multimediali sono salvati su filesystem/object storage; nel database si memorizza solo il percorso/URL per non appesantire tabelle e backup.&quot;</em></li>
+<li><strong>Ridondanza controllata:</strong> <em>&quot;L&#x27;attributo di stato viene mantenuto in modo ridondante ma controllato tramite transazione per velocizzare le query di filtro più frequenti.&quot;</em></li>
+<li><strong>Normalizzazione 3FN:</strong> <em>&quot;Lo schema rispetta la 3FN: tutti gli attributi sono atomici (1FN), non esistono dipendenze parziali (2FN) e le informazioni di catalogo sono separate in tabelle dedicate eliminando dipendenze transitive (3FN).&quot;</em></li>
+<li><strong>Scelta del <code>LEFT JOIN</code>:</strong> <em>&quot;Si utilizza <code>LEFT JOIN</code> con sottoquery filtrata e <code>COUNT(colonna_figlio)</code> per includere nei risultati anche le categorie con valore <code>0</code>.&quot;</em></li>
+<li><strong>Scelta del massimo con <code>&gt;= ALL</code>:</strong> <em>&quot;Il confronto con <code>HAVING COUNT(...) &gt;= ALL (...)</code> garantisce la restituzione corretta di tutti i casi di pari merito.&quot;</em></li>
+<li><strong>Sicurezza nel codice:</strong> <em>&quot;Si adottano Prepared Statements PDO per prevenire SQL Injection, <code>htmlspecialchars()</code> contro XSS, controllo dei ruoli lato server e transazioni ACID (<code>FOR UPDATE</code>) per evitare anomalie in concorrenza.&quot;</em></li>
+</ul>
+<h3 id="84-checklist-finale-semaforo-verde-prima-della-consegna">8.4 Checklist finale &quot;Semaforo Verde&quot; prima della consegna</h3>
+<ul>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> <strong>1.</strong> Ho numerato chiaramente tutti i 6 punti della Prima Parte e i 2 quesiti scelti della Seconda Parte?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> <strong>2.</strong> Le ipotesi aggiuntive del Punto 1 sono coerenti con tutto il resto del compito?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> <strong>3.</strong> Ogni associazione dell&#x27;E-R ha <code>(min, max)</code> su entrambi i lati?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> <strong>4.</strong> Ho scritto la legenda PK/FK nello schema logico e verificato la 3FN?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> <strong>5.</strong> Nel DDL ho rispettato l&#x27;ordine padre → figlio e chiuso ogni istruzione con <code>;</code>?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> <strong>6.</strong> Nelle query SQL ho controllato <code>LEFT JOIN</code>, <code>COUNT(colonna)</code>, <code>GROUP BY</code>, <code>HAVING</code> e date?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> <strong>7.</strong> Nel Punto 5 ho trattato tutti i 5 blocchi, <strong>incluse risorse HW e SW</strong>?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> <strong>8.</strong> Nel Punto 6 ho scritto HTML5 pulito (<strong>senza CSS</strong>) + PHP con interazione reale verso il DB?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> <strong>9.</strong> Nel codice PHP non esiste alcuna query con concatenazione di variabili utente?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> <strong>10.</strong> Ogni stampa in HTML usa <code>htmlspecialchars()</code>?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> <strong>11.</strong> Nomi di tabelle e colonne sono identici nei Punti 2, 3, 4 e 6?</li>
+<li class="check-item"><span class="checkbox" aria-hidden="true">&#9744;</span> <strong>12.</strong> Ho controllato la leggibilità del foglio, delle tabelle e delle frecce?</li>
+</ul>
+<h3 id="85-fonti-autorevoli-di-riferimento">8.5 Fonti autorevoli di riferimento</h3>
+<table><thead><tr>
+<th>Categoria</th>
+<th>Fonte</th>
+<th>Utilizzo in questa guida</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Normativa MIM (Primaria)</strong></td>
+<td><strong>D.M. 769 del 26 novembre 2018</strong> – <em>Quadro di Riferimento (QDR) per la Seconda Prova scritta – Indirizzo ITIA</em></td>
+<td>Struttura della prova, 4 nuclei tematici, 5 obiettivi, griglia nazionale di valutazione (<code>4+6+6+4 = 20 punti</code>).</td>
+</tr>
+<tr>
+<td><strong>Normativa MIM (Primaria)</strong></td>
+<td><strong>D.P.R. 88/2010</strong> e <em>Linee Guida Istituti Tecnici – Informatica e Telecomunicazioni (PECUP)</em></td>
+<td>Taglio professionale del caso aziendale e competenze di documentazione tecnica.</td>
+</tr>
+<tr>
+<td><strong>Archivio Prove MIM (Primaria)</strong></td>
+<td><strong>Archivio tracce Esame di Stato ITIA (2015–2025)</strong> (<code>istruzione.it/esame_di_stato/</code>), in particolare <strong>A038 Ordinaria 2025</strong></td>
+<td>Identificazione dei 6 punti fissi della Prima Parte, evoluzione 2023–2025 (risorse HW/SW) e caso Filo Rosso completo.</td>
+</tr>
+<tr>
+<td><strong>Didattica accademica</strong></td>
+<td><strong>P. Atzeni, S. Ceri, P. Fraternali, S. Paraboschi, R. Torlone</strong>, <em>Basi di dati</em>, McGraw-Hill</td>
+<td>Metodologia di progettazione concettuale (E-R con <code>(min, max)</code>), ristrutturazione, traduzione logica e 3FN.</td>
+</tr>
+<tr>
+<td><strong>Standard tecnici ufficiali</strong></td>
+<td><strong>MySQL 8.x Reference Manual</strong>; <strong>PHP 8.x Official Manual (PDO)</strong>; <strong>W3C / MDN Web Docs (HTML5)</strong>; <strong>OWASP Cheat Sheet Series</strong></td>
+<td>Sintassi DDL/SQL verificata, HTML5 semantico, PDO con prepared statements, transazioni e sicurezza Web.</td>
+</tr>
+<tr>
+<td><strong>Raccordo interno</strong></td>
+<td><a href="Manuale_tecnico_Informatica_Riferimenti_2026.html">Manuale Tecnico di Informatica – Riferimenti 2026</a> e <a href="https://github.com/Amarte81/informatica-5-manuale-maturita-2026/blob/main/Audit_Copertura_Riferimenti_2026.md"><code>Audit_Copertura_Riferimenti_2026.md</code></a></td>
+<td>Rimandi puntuali ai paragrafi <code>§1–§5</code> verificati al 100% sulle 15 prove ITIA (2015–2025).</td>
+</tr>
+</tbody></table>
+</body>
+</html>
